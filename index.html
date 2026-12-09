@@ -1,0 +1,1955 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>김진평 · 백엔드 개발자 포트폴리오</title>
+<link rel="icon" href="data:,">
+<script>
+/* 없는 자료 파일(img/*, token_sample.txt)은 네트워크 요청 없이 "없음"으로 처리해 콘솔 404를 막는다. 파일 목록을 못 읽으면 기존 방식 그대로 동작. */
+(function(){var man=Promise.all(["img/","./"].map(function(d){return fetch(d).then(function(r){return r.ok?r.text():null}).catch(function(){return null})})).then(function(a){if(!a[0]||!a[1])return null;var s={};a.forEach(function(h,i){(h.match(/href="([^"]+)"/g)||[]).forEach(function(m){var n=decodeURIComponent(m.slice(6,-1));s[(i?"":"img/")+n]=1;});});return s;});
+function miss(u,s){if(!s)return false;try{var p=new URL(u,location.href);if(p.origin!==location.origin)return false;var f=decodeURIComponent(p.pathname).replace(/^\//,"");if(!(f.indexOf("img/")===0||f==="token_sample.txt"))return false;return !s[f];}catch(e){return false;}}
+var rf=window.fetch.bind(window);window.fetch=function(u,o){var url=typeof u==="string"?u:(u&&u.url)||"";if(!/(^|\/)(img\/|token_sample\.txt)/.test(url))return rf(u,o);return man.then(function(s){return miss(url,s)?new Response(null,{status:404}):rf(u,o);});};
+function wrap(P){var d=Object.getOwnPropertyDescriptor(P,"src");if(!d||!d.set)return;Object.defineProperty(P,"src",{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){var el=this;if(!/(^|\/)(img\/|token_sample\.txt)/.test(String(v))){d.set.call(el,v);return;}man.then(function(s){if(miss(String(v),s))el.dispatchEvent(new Event("error"));else d.set.call(el,v);});}});}
+wrap(HTMLImageElement.prototype);wrap(HTMLMediaElement.prototype);
+document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("img[data-src]").forEach(function(i){i.src=i.getAttribute("data-src");});});
+})();
+</script>
+<script>
+window.ph=window.ph||function(img){var f=img.closest("figure");if(f&&f.hasAttribute("data-keep")){var p=img.getAttribute("src")||img.getAttribute("data-src")||"";var d=document.createElement("div");d.className="ph";d.innerHTML="<div><b>IMAGE</b> · "+img.alt+"<br><small>"+p+"</small></div>";img.replaceWith(d);}else if(f){f.remove();}};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;
+  --fg:#222222;
+  --fg-80:rgba(34,34,34,.82);
+  --fg-60:rgba(34,34,34,.60);
+  --fg-42:rgba(34,34,34,.44);
+  --surface-1:rgba(34,34,34,.024);
+  --surface-2:rgba(34,34,34,.055);
+  --line:rgba(34,34,34,.09);
+  --line-strong:rgba(34,34,34,.16);
+  --primary:#007aff;
+  --primary-ink:#0062cc;
+  --primary-soft:rgba(0,122,255,.07);
+  --primary-line:rgba(0,122,255,.24);
+  --before-bar:rgba(34,34,34,.18);
+  --ok-ink:#067647;
+  --ok-soft:rgba(6,118,71,.08);
+  /* legacy inline aliases */
+  --surface:var(--bg);
+  --ink:var(--fg);
+  --muted:var(--fg-60);
+  --accent:var(--primary);
+  --soft:var(--primary-soft);
+  --before:var(--before-bar);
+  --good:var(--ok-soft);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0f182a;
+    --fg:#f1f5f9;
+    --fg-80:rgba(241,245,249,.82);
+    --fg-60:rgba(241,245,249,.60);
+    --fg-42:rgba(241,245,249,.42);
+    --surface-1:rgba(255,255,255,.03);
+    --surface-2:rgba(255,255,255,.065);
+    --line:rgba(255,255,255,.09);
+    --line-strong:rgba(255,255,255,.18);
+    --primary:#3b9eff;
+    --primary-ink:#7cc0ff;
+    --primary-soft:rgba(59,158,255,.12);
+    --primary-line:rgba(59,158,255,.32);
+    --before-bar:rgba(255,255,255,.20);
+    --ok-ink:#4ade80;
+    --ok-soft:rgba(74,222,128,.12);
+  }
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:"Gothic A1","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  font-size:14.5px;
+  line-height:1.68;
+  letter-spacing:-0.025rem;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+}
+a{color:var(--primary-ink);text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.kpi b,.nums b,.meta,.row,code,.todo-t td.k{font-variant-numeric:tabular-nums}
+
+.wrap{
+  max-width:920px;
+  margin:0 auto;
+  padding-inline:max(clamp(20px,5vw,40px),env(safe-area-inset-left,0px)) max(clamp(20px,5vw,40px),env(safe-area-inset-right,0px));
+}
+
+/* Minimal sticky top navigation */
+nav{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+nav .wrap{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  height:50px;
+  overflow-x:auto;
+  white-space:nowrap;
+  scrollbar-width:none;
+}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{
+  font-size:13px;
+  font-weight:500;
+  color:var(--fg-60);
+  text-decoration:none;
+  padding:4px 0;
+  transition:color .15s;
+}
+nav a:hover,nav a:focus-visible{color:var(--fg)}
+nav a.on{color:var(--primary-ink);font-weight:600}
+
+/* Right floating section rail (wide screens) */
+.rail-nav{
+  position:fixed;
+  right:28px;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:15;
+  display:none;
+  flex-direction:column;
+  gap:10px;
+}
+@media (min-width:1320px){.rail-nav{display:flex}}
+.rail-nav a{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  color:var(--fg-42);
+  font-size:12px;
+  font-weight:500;
+  transition:color .15s;
+}
+.rail-nav .rail-line{
+  width:14px;
+  height:1.5px;
+  background:var(--line-strong);
+  border-radius:2px;
+  transition:width .18s,background .18s;
+}
+.rail-nav a:hover{color:var(--fg-80)}
+.rail-nav a:hover .rail-line{width:20px;background:var(--fg-60)}
+.rail-nav a.on{color:var(--primary-ink);font-weight:600}
+.rail-nav a.on .rail-line{width:24px;background:var(--primary)}
+
+/* Hero */
+.hero{padding-block:80px 60px;display:block}
+.eyebrow{
+  font-size:13px;
+  font-weight:600;
+  color:var(--primary-ink);
+  letter-spacing:-0.01em;
+}
+h1{
+  font-size:clamp(26px,3.5vw,35px);
+  font-weight:700;
+  line-height:1.36;
+  letter-spacing:-0.03em;
+  max-width:23ch;
+  text-wrap:balance;
+  color:var(--fg);
+  margin:10px 0 18px;
+}
+.lead{
+  color:var(--fg-60);
+  margin:0 0 22px;
+  max-width:60ch;
+  font-size:15px;
+  font-weight:400;
+  line-height:1.72;
+}
+.scale{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 8px;
+  margin:0 0 12px;
+  padding:0;
+  list-style:none;
+}
+.scale li{
+  background:var(--surface-2);
+  border-radius:6px;
+  padding:4px 10px;
+  font-size:12.5px;
+  color:var(--fg-60);
+  font-weight:400;
+  line-height:1.45;
+}
+.scale b{color:var(--fg);font-weight:600}
+.stack{font-size:13px;color:var(--fg-42);font-weight:500}
+.contact{margin-top:12px;font-size:13.5px;color:var(--fg-60)}
+
+.kpis{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:34px;
+}
+.kpi{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  background:var(--surface-1);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px 18px;
+  text-decoration:none;
+  color:inherit;
+  transition:border-color .15s,background .15s,transform .15s;
+}
+.kpi:hover{
+  border-color:var(--primary-line);
+  background:var(--primary-soft);
+  transform:translateY(-1px);
+}
+.kpi b{
+  font-size:17px;
+  font-weight:700;
+  line-height:1.3;
+  color:var(--primary-ink);
+  letter-spacing:-0.02em;
+}
+.kpi span{
+  font-size:13.5px;
+  color:var(--fg);
+  font-weight:600;
+  margin-top:2px;
+}
+.kpi small{
+  color:var(--fg-60);
+  font-size:12px;
+  line-height:1.48;
+  margin-top:4px;
+}
+
+/* Project Sections */
+section.p{
+  padding-block:68px;
+  border-top:1px solid var(--line);
+}
+section.p>.wrap{
+  display:flex;
+  flex-direction:column;
+}
+section.p>.wrap>*{min-width:0}
+.ph-bar{display:none}
+
+/* Reading order inside section.p > .wrap */
+section.p>.wrap>.ph-bar{order:-2}
+section.p>.wrap>.p-head{order:0}
+section.p>.wrap>h2{order:0}
+section.p>.wrap>.meta{order:1}
+section.p>.wrap>.sum{order:2}
+section.p>.wrap>.nums{order:3}
+section.p>.wrap>.cols{order:5}
+section.p>.wrap>.chart{order:7}
+section.p>.wrap>.viz{order:8}
+section.p>.wrap>.shots{order:10}
+section.p>.wrap>.tech{order:11}
+section.p>.wrap>.stk{order:12}
+section.p>.wrap>.tw{order:13}
+
+/* Asymmetric project header */
+.p-head{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+@media (min-width:820px){
+  .p-head{
+    grid-template-columns:200px 1fr;
+    gap:32px;
+    align-items:start;
+  }
+}
+.p-meta{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:8px;
+  padding-top:3px;
+}
+.idx{
+  font-size:13px;
+  font-weight:600;
+  color:var(--primary-ink);
+  letter-spacing:0;
+  line-height:1.3;
+}
+.meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  color:var(--fg-60);
+  font-size:12.5px;
+  margin:0;
+  align-items:center;
+}
+.p-meta .meta{
+  flex-direction:column;
+  align-items:flex-start;
+  gap:6px;
+}
+.tag{
+  display:inline-block;
+  background:var(--surface-2);
+  color:var(--fg-60);
+  border-radius:6px;
+  padding:3px 8px;
+  font-size:12px;
+  font-weight:500;
+  line-height:1.45;
+}
+.tag.jd{
+  background:var(--primary-soft);
+  color:var(--primary-ink);
+}
+h2{
+  font-size:clamp(19px,2.4vw,23px);
+  font-weight:700;
+  line-height:1.38;
+  letter-spacing:-0.025em;
+  color:var(--fg);
+  margin:0 0 10px;
+  text-wrap:balance;
+}
+.sum{
+  margin:0;
+  max-width:64ch;
+  font-size:15px;
+  font-weight:400;
+  line-height:1.72;
+  color:var(--fg-60);
+}
+#stack .meta,#todo .meta{margin-bottom:10px}
+#todo .sum{margin-bottom:14px}
+
+/* Key Numbers strip */
+.nums{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  margin:26px 0 0;
+  padding:0;
+  list-style:none;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--surface-1);
+  overflow:hidden;
+}
+.nums li{
+  padding:16px 18px;
+  margin:0;
+}
+.nums li+li{border-left:1px solid var(--line)}
+.nums b{
+  display:block;
+  font-size:17px;
+  font-weight:700;
+  line-height:1.35;
+  color:var(--fg);
+  letter-spacing:-0.02em;
+}
+.nums li:first-child b{color:var(--primary-ink)}
+.nums span{
+  display:block;
+  font-size:12.5px;
+  color:var(--fg-60);
+  line-height:1.5;
+  margin-top:3px;
+}
+
+/* Story columns */
+.cols{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px 36px;
+  margin-top:28px;
+}
+.cols>div{order:1;min-width:0}
+.cols>.steps-w{order:2;grid-column:1/-1}
+.cols>.res{
+  order:3;
+  grid-column:1/-1;
+  background:var(--primary-soft);
+  border:1px solid var(--primary-line);
+  border-radius:12px;
+  padding:16px 20px;
+}
+.cols>div>h3{
+  font-size:13px;
+  font-weight:600;
+  color:var(--fg);
+  margin:0 0 10px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--line);
+  letter-spacing:-0.01em;
+}
+.cols>.res>h3{
+  color:var(--primary-ink);
+  border-bottom-color:var(--primary-line);
+}
+ul,ol{margin:0;padding-left:1.15em;display:grid;gap:6px}
+li{font-size:14px;font-weight:400;line-height:1.72;color:var(--fg-80)}
+li b{font-weight:600;color:var(--fg)}
+
+/* Accordion for 해결 과정 */
+details.steps{
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--surface-1);
+  overflow:hidden;
+}
+details.steps summary{
+  cursor:pointer;
+  padding:14px 18px;
+  font-weight:600;
+  font-size:13.5px;
+  color:var(--fg);
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  transition:background .15s;
+}
+details.steps summary:hover{background:var(--surface-2)}
+details.steps summary::-webkit-details-marker{display:none}
+details.steps summary::after{
+  content:"펼치기 ▾";
+  font-weight:500;
+  color:var(--primary-ink);
+  font-size:12.5px;
+  flex:none;
+}
+details.steps[open] summary::after{content:"접기 ▴"}
+details.steps .in{
+  padding:4px 18px 16px;
+  border-top:1px solid var(--line);
+}
+
+/* Charts */
+.chart{
+  margin:24px 0 0;
+  display:grid;
+  gap:12px;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+}
+.chart figure{
+  margin:0;
+  background:var(--surface-1);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px 18px;
+}
+.chart figcaption{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:8px;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--fg-60);
+  margin-bottom:12px;
+}
+.dl{
+  flex:none;
+  background:var(--primary-soft);
+  color:var(--primary-ink);
+  font-weight:600;
+  font-size:11.5px;
+  border-radius:6px;
+  padding:2px 8px;
+}
+.row{
+  display:grid;
+  grid-template-columns:minmax(84px,168px) 1fr;
+  gap:10px;
+  align-items:center;
+  margin:8px 0;
+  font-size:13px;
+  color:var(--fg-80);
+}
+.track{display:flex;align-items:center;gap:10px;min-width:0}
+.bar{height:10px;border-radius:999px;min-width:4px}
+.bar.b{background:var(--before-bar)}
+.bar.a{background:var(--primary)}
+.track span{font-weight:600;color:var(--fg);white-space:nowrap;font-size:12.5px}
+
+/* Visualizations container */
+.viz{display:grid;gap:28px;margin-top:28px}
+.vz-h{
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--fg);
+  margin:0 0 12px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--line);
+  letter-spacing:-0.015em;
+}
+
+/* Architecture table-like rows (.arch) */
+.arch{display:grid;gap:8px}
+.arch .ar{display:grid;grid-template-columns:112px 1fr 24px 1fr;gap:8px;align-items:stretch}
+.arch .ar.one{grid-template-columns:112px 1fr}
+.arch .hd{font-size:12px;color:var(--fg-42);font-weight:600;padding-bottom:2px}
+.arch .lb{
+  background:var(--surface-2);
+  color:var(--fg);
+  border-radius:8px;
+  padding:9px 12px;
+  font-size:12.5px;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+}
+.arch .bx{
+  border-radius:8px;
+  padding:10px 14px;
+  font-size:13px;
+  line-height:1.6;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--fg-80);
+}
+.arch .bx.b{background:var(--surface-1);color:var(--fg-60)}
+.arch .bx.a{background:var(--surface-1)}
+.arch .ay{display:grid;place-items:center;color:var(--fg-42)}
+
+/* Evolution 3-step cards (.evo) */
+.evo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.evo .st{
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--surface-1);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.evo .sh{
+  padding:12px 16px;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--fg);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:8px;
+}
+.evo .sh small{font-weight:500;font-size:12px;color:var(--fg-42)}
+.evo .sb{padding:14px 16px;font-size:13px;line-height:1.65;flex:1;color:var(--fg-80)}
+.evo .sb ul{padding-left:1.1em;gap:4px}
+.evo .sb li{font-size:13px;line-height:1.6}
+.evo .rs{
+  margin-top:10px;
+  padding:7px 10px;
+  border-radius:8px;
+  background:var(--primary-soft);
+  border:1px solid var(--primary-line);
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--primary-ink);
+}
+.evo .ng{
+  margin-top:10px;
+  padding:7px 10px;
+  border-radius:8px;
+  background:var(--surface-2);
+  font-size:12px;
+  color:var(--fg-60);
+}
+.evo .sl{border-top:1px solid var(--line);padding:12px 14px;background:var(--bg)}
+.evo .sl img{width:100%;display:block;border-radius:8px;border:1px solid var(--line)}
+.evo .sl pre{
+  margin:0;
+  background:var(--surface-2);
+  color:var(--fg);
+  border-radius:8px;
+  padding:10px 12px;
+  font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
+  overflow:auto;
+  white-space:pre;
+}
+.evo .sl .ph3{
+  font-size:12px;
+  color:var(--fg-42);
+  text-align:center;
+  padding:14px 10px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--surface-1);
+}
+
+/* Flow rows (.fl) */
+.fl{
+  display:grid;
+  gap:14px;
+  background:var(--surface-1);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px 18px;
+}
+.fl-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fl-row .lab{
+  flex:0 0 100%;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--fg);
+  margin-bottom:2px;
+}
+.fl .node{
+  border-radius:8px;
+  padding:6px 11px;
+  font-size:13px;
+  font-weight:500;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--fg-80);
+  transition:border-color .15s;
+}
+.fl .node:hover{border-color:var(--line-strong)}
+.fl .b .node{background:var(--surface-2);color:var(--fg-60)}
+.fl .a .node{background:var(--bg);border-color:var(--line-strong);color:var(--fg)}
+.fl .node:last-child{font-weight:600;color:var(--fg)}
+.fl i{color:var(--fg-42);font-style:normal;font-size:12px}
+.fl .note{font-size:12px;color:var(--fg-60);flex:0 0 100%;margin-top:2px}
+
+/* Architecture diagram + interactive scenarios (.dg) */
+.dg{
+  background:var(--surface-1);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px 18px;
+}
+.dg-lg{
+  display:flex;
+  gap:16px;
+  font-size:12px;
+  color:var(--fg-60);
+  margin-bottom:12px;
+  flex-wrap:wrap;
+}
+.dg-lg span::before{
+  content:"";
+  display:inline-block;
+  width:11px;
+  height:11px;
+  border-radius:3px;
+  margin-right:6px;
+  vertical-align:-2px;
+  border:1px solid var(--primary-line);
+  background:var(--bg);
+  box-shadow:inset 3px 0 0 var(--primary);
+}
+.dg-lg .lg::before{
+  border:1px solid var(--line);
+  background:var(--surface-2);
+  box-shadow:none;
+}
+.dg-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dg-c{min-width:0}
+.dg-h{font-size:13px;font-weight:600;color:var(--fg);margin-bottom:10px}
+.dg-b{display:flex;flex-direction:column;gap:3px}
+.dn{
+  border-radius:8px;
+  padding:8px 11px;
+  font-size:12.5px;
+  line-height:1.5;
+  border:1px solid var(--line);
+  color:var(--fg);
+  min-width:0;
+  transition:opacity .2s,border-color .2s,box-shadow .2s;
+}
+.dn b{display:block;font-weight:600}
+.dn span{display:block;font-size:11.5px;color:var(--fg-60);margin-top:2px}
+.dn.g{background:var(--surface-2)}
+.dn.a{
+  background:var(--bg);
+  border-color:var(--primary-line);
+  box-shadow:inset 3px 0 0 var(--primary);
+}
+.dg-ar{text-align:center;color:var(--fg-42);font-size:11.5px;line-height:1.1}
+.dg-par{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dg-s{display:flex;flex-direction:column;gap:3px;min-width:0}
+.dg-f,.dg-ft{font-size:12px;color:var(--fg-60);margin-top:10px}
+
+.dg-sc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.dg-sc button,.kb button{
+  font:inherit;
+  font-size:12px;
+  font-weight:500;
+  padding:5px 11px;
+  border-radius:999px;
+  border:1px solid var(--line-strong);
+  background:var(--bg);
+  color:var(--fg-80);
+  cursor:pointer;
+  transition:border-color .15s,background .15s,color .15s;
+}
+.dg-sc button:hover,.kb button:hover{
+  border-color:var(--primary);
+  color:var(--fg);
+}
+.dg-sc button[aria-pressed=true],.kb button[aria-pressed=true]{
+  border-color:var(--primary);
+  background:var(--primary-soft);
+  color:var(--primary-ink);
+  font-weight:600;
+}
+.dg-cap{
+  min-height:2.6em;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--primary-ink);
+  margin-top:10px;
+  line-height:1.55;
+}
+.dg-b.run .dn{opacity:.32}
+.dg-b.run .dn.on{
+  opacity:1;
+  border-color:var(--primary);
+  box-shadow:0 0 0 2px var(--primary-soft),inset 3px 0 0 var(--primary);
+}
+.dg-b.run .dn.no{
+  opacity:1;
+  border-style:dashed;
+  border-color:var(--line-strong);
+  box-shadow:none;
+  text-decoration:line-through;
+  color:var(--fg-42);
+}
+.dg-prt{display:none}
+
+/* Interactive Key Builder (.kb) */
+.kb{
+  background:var(--surface-1);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px 18px;
+  display:grid;
+  gap:12px;
+}
+.kb-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px}
+.kb-r>label{font-weight:600;min-width:5em;color:var(--fg-60)}
+.kb-o{display:grid;gap:8px;margin-top:2px}
+.kb-l{
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:9px 12px;
+  background:var(--bg);
+  font-size:12.5px;
+  line-height:1.55;
+  color:var(--fg-80);
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.kb-l small{
+  display:block;
+  color:var(--fg-42);
+  font-size:11px;
+  font-weight:600;
+  margin-bottom:2px;
+}
+.kb-l.k{
+  border-color:var(--primary-line);
+  background:var(--primary-soft);
+}
+.kb-l.k small{color:var(--primary-ink)}
+.kb-l code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:13px;
+  font-weight:600;
+  color:var(--fg);
+}
+.kb-n{font-size:12px;color:var(--primary-ink);font-weight:500;min-height:1.5em}
+.kb-prt{display:none}
+
+/* Before / After tabs (.ba) */
+.ba{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.ba .tabs{display:flex;gap:0;border-bottom:1px solid var(--line);background:var(--surface-1)}
+.ba .tabs button{
+  flex:1;
+  border:0;
+  background:transparent;
+  padding:10px 12px;
+  font:inherit;
+  font-size:13px;
+  font-weight:500;
+  color:var(--fg-60);
+  cursor:pointer;
+  transition:color .15s,background .15s;
+}
+.ba .tabs button:hover{color:var(--fg)}
+.ba .tabs button[aria-selected=true]{
+  background:var(--bg);
+  color:var(--primary-ink);
+  font-weight:600;
+  box-shadow:inset 0 -2px 0 var(--primary);
+}
+.ba .view{padding:12px;background:var(--bg)}
+.ba .view img,.ba .view video{width:100%;display:block;border-radius:8px;border:1px solid var(--line)}
+.ba .ph2{
+  background:var(--surface-1);
+  border:1px solid var(--line);
+  border-radius:8px;
+  aspect-ratio:16/9;
+  display:grid;
+  place-items:center;
+  font-size:12.5px;
+  color:var(--fg-42);
+  text-align:center;
+  padding:14px;
+}
+
+/* Shots & Placeholders */
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:24px}
+.shots figure{margin:0}
+.shots img{width:100%;border:1px solid var(--line);border-radius:10px;display:block}
+.shots figcaption{font-size:12px;color:var(--fg-60);margin-top:6px;line-height:1.5}
+.ph{
+  background:var(--surface-1);
+  border:1px solid var(--line);
+  border-radius:10px;
+  aspect-ratio:16/10;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:14px;
+  font-size:12.5px;
+  color:var(--fg-42);
+  line-height:1.6;
+}
+.ph b,.ph2 b,.ph3 b{
+  display:inline-block;
+  background:var(--surface-2);
+  color:var(--fg-60);
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.04em;
+  padding:2px 6px;
+  border-radius:4px;
+  margin-right:4px;
+}
+.ph small,.ph2 small,.ph3 small{
+  font-size:11px;
+  color:var(--fg-42);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+
+/* Tables & Tech & Stack */
+.tw{display:none;overflow-x:auto;margin-top:18px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--surface-1);font-weight:600;color:var(--fg)}
+.tech{font-size:12.5px;color:var(--fg-42);margin-top:22px;font-weight:500}
+
+.stk{display:grid;gap:8px;margin-top:12px}
+.stk div{
+  display:grid;
+  grid-template-columns:110px 1fr;
+  gap:12px;
+  background:var(--surface-1);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:11px 16px;
+  font-size:14px;
+  color:var(--fg-80);
+}
+.stk b{color:var(--fg);font-weight:600}
+
+.todo-t{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.todo-t th,.todo-t td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+.todo-t th{background:var(--surface-1);font-weight:600}
+.todo-t td.k{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;white-space:nowrap}
+.todo-t .ok{color:var(--ok-ink);font-weight:600}
+.todo-t .no{color:var(--fg-42)}
+
+footer{
+  padding-block:40px 72px;
+  border-top:1px solid var(--line);
+  color:var(--fg-42);
+  font-size:13px;
+}
+
+/* Responsive */
+@media (max-width:900px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:820px){
+  .hero{padding-block:48px 36px}
+  section.p{padding-block:48px}
+  .cols{grid-template-columns:1fr;gap:20px}
+  .p-meta .meta{flex-direction:row;align-items:center}
+  .evo{grid-template-columns:1fr}
+  .dg-row{grid-template-columns:1fr}
+  .arch .ar{grid-template-columns:80px 1fr}
+  .arch .ar .ay{display:none}
+  .arch .ar .bx.a{grid-column:2}
+}
+@media (max-width:680px){
+  .nums{grid-template-columns:1fr 1fr;gap:8px;border:0;background:transparent;border-radius:0}
+  .nums li{border:1px solid var(--line);border-radius:10px;background:var(--surface-1);padding:12px 14px}
+  .nums li+li{border-left:1px solid var(--line)}
+  .row{grid-template-columns:minmax(76px,120px) 1fr}
+}
+@media (max-width:560px){
+  .kpis{grid-template-columns:1fr}
+}
+@media (max-width:420px){
+  .dg-par{gap:6px}
+  .dn{font-size:11.5px;padding:6px 7px}
+  .dn span{font-size:10.5px}
+}
+
+/* Print (A4 9 pages preserved) */
+@media print{
+  @page{size:A4;margin:11mm}
+  :root{
+    --bg:#ffffff;
+    --fg:#222222;
+    --fg-80:rgba(34,34,34,.85);
+    --fg-60:rgba(34,34,34,.65);
+    --fg-42:rgba(34,34,34,.50);
+    --surface-1:#f8fafc;
+    --surface-2:#f1f5f9;
+    --line:#dde3ec;
+    --line-strong:#cbd5e1;
+    --primary:#007aff;
+    --primary-ink:#0062cc;
+    --primary-soft:#eff6ff;
+    --primary-line:#bfdbfe;
+    --before-bar:#cbd5e1;
+    --ok-ink:#067647;
+    --ok-soft:#ecfdf5;
+    --surface:#ffffff;
+    --ink:#222222;
+    --muted:#555555;
+    --accent:#007aff;
+    --soft:#eff6ff;
+    --before:#cbd5e1;
+    --good:#ecfdf5;
+  }
+  html{scroll-behavior:auto;zoom:1}
+  body{
+    background:#fff;
+    color:#222;
+    font-size:12.5px;
+    line-height:1.55;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  nav,.rail-nav,footer{display:none!important}
+  .wrap{max-width:none;padding-inline:0}
+  .hero{padding-block:0 10px;margin:0}
+  h1{font-size:25px;max-width:none;margin:6px 0 10px}
+  .lead{font-size:12px;margin-bottom:14px}
+  .kpis{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+  .kpi{padding:10px 12px;break-inside:avoid}
+  .kpi b{font-size:14.5px}
+  .kpi span{font-size:11px}
+  .kpi small{font-size:9.5px}
+
+  section.p{
+    padding-block:0;
+    margin-top:0;
+    border-top:0;
+    break-before:page;
+  }
+  section#side{break-before:page}
+  section#stack{break-before:auto;margin-top:14px}
+  section#todo{break-before:page}
+
+  .ph-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    font-size:11px;
+    color:var(--fg-60);
+    border-bottom:1px solid var(--line);
+    padding-bottom:6px;
+    margin-bottom:12px;
+  }
+  .ph-bar b{color:var(--fg);font-weight:700}
+
+  .p-head{display:block}
+  .p-meta{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-top:0;margin-bottom:4px}
+  .p-meta .meta{flex-direction:row;gap:6px}
+  .idx{font-size:11.5px}
+  h2{font-size:18.5px;margin:0 0 6px}
+  .sum{font-size:11.5px;line-height:1.55;margin-bottom:8px}
+
+  .nums{margin-top:10px;border-radius:8px}
+  .nums li{padding:8px 11px}
+  .nums b{font-size:14px}
+  .nums span{font-size:9.5px}
+
+  .cols{grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:12px}
+  .cols>div{break-inside:avoid}
+  .cols>.steps-w{break-inside:auto}
+  .cols>.res{padding:10px 12px;break-inside:avoid}
+  .cols>div>h3{font-size:11px;margin-bottom:6px;padding-bottom:4px}
+  li{font-size:10.5px;line-height:1.5}
+  details.steps{border-radius:8px}
+  details.steps summary{padding:8px 12px;font-size:11px}
+  details.steps summary::after,details.steps[open] summary::after{content:""}
+  details.steps .in{padding:4px 12px 10px}
+
+  .chart{gap:10px;margin-top:10px;grid-template-columns:1fr 1fr}
+  .chart figure{padding:9px 11px;break-inside:avoid;border-radius:8px}
+  .chart figcaption{font-size:10px;margin-bottom:6px}
+  .row{grid-template-columns:minmax(56px,125px) 1fr;font-size:10px;margin:4px 0}
+  .bar{height:9px}
+  .track span{font-size:10px}
+
+  .viz{gap:12px;margin-top:12px}
+  .vz-h{font-size:11px;margin-bottom:6px;padding-bottom:4px}
+  .evo{grid-template-columns:repeat(3,1fr);gap:8px}
+  .evo .sh{padding:7px 10px;font-size:11px}
+  .evo .sb{padding:8px 10px;font-size:10px}
+  .evo .sb li{font-size:9.8px}
+  .evo .rs,.evo .ng{font-size:9.5px;padding:4px 7px;margin-top:6px}
+  .evo .sl{padding:6px 8px}
+  .evo .sl .ph3{padding:6px;font-size:9.5px}
+
+  .fl{padding:9px 11px;gap:8px;break-inside:avoid}
+  .fl .node{font-size:10px;padding:4px 8px}
+  .fl .lab{font-size:10.5px}
+  .fl .note{font-size:9.5px}
+
+  .arch{gap:5px}
+  .arch .bx{font-size:10px;padding:5px 8px}
+  .arch .lb{font-size:10px;padding:5px 8px}
+
+  .dg{padding:8px 10px;break-inside:avoid}
+  .dg-row{grid-template-columns:1fr 1fr;gap:10px}
+  .dn{font-size:9.5px;padding:4px 6px}
+  .dn span{font-size:8.5px}
+  .dg-h{font-size:10px;margin-bottom:5px}
+  .dg-lg,.dg-f,.dg-ft{font-size:8.5px}
+  .dg-sc,.dg-cap,.kb-r,.kb-o,.kb-n{display:none}
+  .dg-prt,.kb-prt{display:block;font-size:9px;line-height:1.45;margin-top:6px}
+  .kb{padding:8px 10px;break-inside:avoid}
+  .kb-prt div{margin:2px 0}
+
+  .ba .view{padding:6px}
+  .shots{margin-top:10px;gap:10px}
+  .ph,.ph2{aspect-ratio:auto!important;min-height:48px;padding:8px!important;font-size:10px}
+  #side-shots{grid-template-columns:1fr 1fr}
+  #side-shots figure:nth-child(1) img{max-height:420px;object-fit:cover;object-position:top}
+  #side-shots figure:nth-child(2) img{max-height:420px;object-fit:cover;object-position:bottom}
+
+  .tech{font-size:10px;margin-top:10px}
+  .stk div{font-size:10.5px;padding:6px 10px}
+  .todo-t{font-size:9.5px}
+  .todo-t th,.todo-t td{padding:3px 6px}
+
+  /* Per-section print zoom tuning to guarantee 1 section per page (9 pages total) */
+  
+  
+  
+  
+  
+  
+  
+}
+.sv-w{display:flex;flex-wrap:wrap;gap:16px}.sv-p{flex:1 1 320px;min-width:0}
+.sv{width:100%;height:auto;display:block;font-family:inherit}
+.sv text{fill:var(--ink)}.sv .t1{font-size:12px;font-weight:600}.sv .t2{font-size:10.5px;fill:var(--muted)}.sv .hd{font-size:12.5px;font-weight:700}
+.sv .sb{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1}.sv .sb.a{fill:var(--bg);stroke:var(--accent);stroke-width:2}
+.sv .ln{stroke:var(--line-strong);fill:none;stroke-width:1.2}.sv .la{stroke:var(--accent);fill:none;stroke-width:1.5}
+.sv .mg{fill:var(--line-strong)}.sv .ma{fill:var(--accent)}
+@media print{.sv-w{flex-wrap:nowrap;gap:8px}.sv-p{flex:1 1 0}}
+[data-old]{display:none!important}
+section.p>.wrap>.story{order:6;display:grid;margin-top:26px;border-top:1px solid var(--line)}
+.st{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}
+.st-h{display:flex;flex-direction:column;gap:5px;align-self:start}
+.st-k{font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--fg-60)}
+.st-s .st-k,.st-r .st-k{color:var(--primary)}
+.st-p2 .st-k{color:#c4000f}
+.st-t{font-size:15px;font-weight:700;line-height:1.45;color:var(--ink)}
+.st-d{font-size:12px;color:var(--fg-60)}
+.st-b{min-width:0}
+.st-b>ul{margin:0;padding-left:1.1em;display:grid;gap:7px;font-size:14px;line-height:1.7}
+.st-v{display:grid;gap:14px;margin-top:16px}
+.stg{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.stg.c1{grid-template-columns:minmax(0,560px)}
+.stf{margin:0;min-width:0}
+.stw{position:relative}
+.stf img{width:100%;display:block;border:1px solid var(--line);border-radius:10px}
+.stf figcaption{font-size:12px;color:var(--fg-60);margin-top:6px;line-height:1.5}
+.stt{position:absolute;top:8px;left:8px;z-index:1;font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:3px 7px;border-radius:5px;background:var(--surface-2);color:var(--fg-60);border:1px solid var(--line-strong)}
+.stt.aft{background:var(--primary);color:#fff;border-color:var(--primary)}
+.stph{border:1.5px dashed var(--line-strong);border-radius:10px;padding:26px 14px;text-align:center;background:var(--surface-1);color:var(--fg-60)}
+.stph b{display:block;font-size:12.5px;color:var(--ink);font-weight:700}
+.stph small{display:block;margin-top:4px;font:11px ui-monospace,Menlo,monospace;word-break:break-all}
+.stf.code pre{margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface-1);font:12px/1.6 ui-monospace,Menlo,monospace;overflow:visible;max-height:none;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+.stf.wfw{max-width:430px}
+.stf.adopt{margin-top:0}
+.st-v>.chart{margin:0}
+@media (max-width:760px){.st{grid-template-columns:1fr;gap:12px}.st-h{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 10px}}
+@media print{.st{grid-template-columns:130px 1fr;padding:10px 0;gap:14px;break-inside:avoid}.st-b>ul{font-size:10.5px;gap:3px}.st-t{font-size:11.5px}.stg{grid-template-columns:repeat(2,1fr)}.stf.code pre{max-height:none;font-size:8.5px}}
+.st .sv-p{flex:0 1 430px}.st .sv-w{gap:20px}.st .stf.adopt .dg{max-width:900px}
+
+.st .stf img,.st .stf .sv{cursor:zoom-in}
+.lbx{position:fixed;inset:0;z-index:2000;background:rgba(10,12,18,.78);display:grid;place-items:center;padding:20px;animation:lbxin .15s ease-out}
+@keyframes lbxin{from{opacity:0}to{opacity:1}}
+.lbx-c{position:relative;max-width:96vw;max-height:92vh;display:grid;gap:10px;justify-items:center}
+.lbx-c img{max-width:96vw;max-height:82vh;width:auto;height:auto;border-radius:8px;background:#fff;display:block}
+.lbx-s{background:#fff;color:#111;border-radius:10px;padding:18px;width:min(92vw,900px);max-height:84vh;overflow:auto}
+.lbx-s svg{width:100%;height:auto;display:block}
+.lbx-cap{color:#e8e8e8;font-size:13px;text-align:center;max-width:90vw}
+.lbx-b{position:absolute;top:-6px;right:-6px;width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:#111;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.lbx-n{position:fixed;top:50%;transform:translateY(-50%);width:40px;height:56px;border:0;border-radius:8px;background:rgba(255,255,255,.9);color:#111;font-size:24px;cursor:pointer}
+.lbx-n.l{left:10px}.lbx-n.r{right:10px}
+@media print{.lbx{display:none!important}}
+[data-bars]{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:14px;row-gap:12px;align-items:center}[data-bars] .row{display:contents}[data-bars] .row>span{font-size:13px}[data-bars] .bar{height:12px}
+.st .chart{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:720px}.st .chart figure{margin:0}
+.stsub{font-size:13px;font-weight:700;color:var(--ink);margin-top:6px;padding-top:12px;border-top:1px dashed var(--line-strong)}.stsub:first-child{border-top:0;padding-top:0;margin-top:0}.stf.code{position:relative}.stf.code .stt-c{top:-9px;left:10px}
+.st-x .st-k{color:var(--primary)}
+.stg.w1{grid-template-columns:minmax(0,1fr)}.stg.w1 .stf{max-width:980px}
+
+.stf.code .stt-c{position:static;display:inline-block;margin:0 0 6px}
+.dg-lg span::before{box-shadow:none!important;border:2px solid var(--primary)!important;background:var(--bg)!important}
+.dg-lg .lg::before{border:1px solid var(--line-strong)!important;background:var(--surface-2)!important}
+@media (max-width:560px){
+ [data-bars]{display:block}
+ [data-bars] .row{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;margin:12px 0}
+ .nums li:last-child:nth-child(even){grid-column:span 2}
+ nav .wrap{-webkit-mask-image:linear-gradient(to right,#000 88%,transparent);mask-image:linear-gradient(to right,#000 88%,transparent)}
+}
+
+.stt{position:static!important;display:inline-block;margin:0 0 7px;top:auto;left:auto}
+.stf.code .stt-c{margin:0 0 7px}
+.po{display:none}@media print{.po{display:list-item}}
+.tag.op{display:inline-flex;align-items:center;gap:5px}.tag.op::before{content:"";width:7px;height:7px;border-radius:50%;background:#16a34a}.tag.op.pend::before{background:#d97706}
+
+.sv .sb.d{stroke-dasharray:5 4;stroke:var(--fg-60);stroke-width:1.5;fill:var(--bg)}
+.dg-lg .dd::before{border:2px dashed var(--fg-60)!important;background:var(--bg)!important}
+.rv-side{align-self:center;font-size:13px;color:var(--fg-60);line-height:1.7}.rv-side ul{margin:0;padding-left:1.1em;display:grid;gap:8px}
+.rv-t{margin:16px 0 0}.rv-t .todo-t td,.rv-t .todo-t th{font-size:12.5px;padding:7px 10px}.rv-t figcaption{font-size:12px;color:var(--fg-60);margin-top:8px}
+.st-case{display:flex;align-items:center;gap:12px;padding:26px 0 14px;border-top:1px solid var(--line-strong)}.story>.st-case:first-child{border-top:0;padding-top:20px}.st-chip{font-size:11.5px;font-weight:800;letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:var(--primary-soft,#eaf2ff);color:var(--primary)}.st-ct{font-size:16px;font-weight:700;color:var(--ink)}
+
+@media print{
+ .st{break-inside:auto;padding:12px 0}
+ .st-h{break-after:avoid}
+ .stf,.stf img,.stf.code,.sv-w,.rv-t,.chart figure{break-inside:avoid}
+ .st-case{break-after:avoid}
+ .st-v>*{break-inside:avoid}
+ .story{margin-top:14px}
+ .stg.w1 .stf{max-width:none}
+ .stg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stg.w1{grid-template-columns:minmax(0,1fr)}
+ .stf img{max-height:150mm;width:auto;max-width:100%;margin:0}
+ .stf.code pre{font-size:8px;line-height:1.45}
+ .stt{margin-bottom:4px}
+ section.p{break-before:auto;margin-top:6mm;padding-top:0}
+ section.p:first-of-type{break-before:auto}
+ section#side,section#p5{break-before:auto}
+}
+@media print{@page{size:A4;margin:10mm 11mm}.st-b>ul{font-size:12px;gap:4px}.st-t{font-size:13px}.st-k{font-size:11px}.sum{font-size:13px}h2{font-size:21px}.stf figcaption{font-size:10.5px}.todo-t td,.todo-t th{font-size:10.5px}.dn{font-size:10px}.stf img{max-height:135mm}}
+
+@media print{
+ @page{size:A4;margin:9mm 10mm}
+ body{font-size:11.5px;line-height:1.5}
+ section.p{break-before:page;margin-top:0}
+ section#p2{break-before:auto}
+ section#stack{break-before:avoid}
+ .hero{padding-bottom:6mm}
+ .st{padding:7px 0;gap:12px;grid-template-columns:118px minmax(0,1fr)}
+ .st-b>ul{font-size:11px;gap:3px;line-height:1.5}
+ .st-t{font-size:12px}.st-k{font-size:10px}.st-d{font-size:10px}
+ .st-v{margin-top:8px;gap:8px}
+ .st-case{padding:12px 0 6px}
+ .stf img{max-height:78mm;width:auto;max-width:100%}
+ .stg.w1 .stf img{max-height:92mm}
+ .stf figcaption{font-size:9.5px;margin-top:3px}
+ .sv-p{flex:0 1 49%}
+ .stf.code pre{font-size:7.5px;line-height:1.4;padding:8px 10px}
+ .tech{break-before:avoid;margin-top:8px}
+ .nums li{padding:7px 10px}
+ .nums b{font-size:15px}
+ h2{font-size:19px}
+ .rv-t .todo-t td,.rv-t .todo-t th{font-size:9.5px;padding:4px 7px}
+ .chart{gap:8px}
+ .row{margin:4px 0}
+}
+
+@media print{
+ .stg.w1.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stg.w1.c2 .stf img{max-height:120mm}
+ .stg.w1.c1 .stf img{max-height:88mm}
+ .stf figcaption{font-size:9px}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="#top">소개</a><a href="#p2">1. 조회 성능</a><a href="#pa">2. 전시 어드민</a><a href="#p6">3. 캐시 설계</a><a href="#p3">4. Blux 연동</a><a href="#p4">5. 토스 결제</a><a href="#p1">6. 기획전 빌더</a><a href="#p5">7. AI 생산성</a></div></nav>
+<main id="top">
+<header class="wrap hero">
+ <div>
+  <div class="eyebrow">백엔드 개발자 · 7년차</div>
+  <h1>불편한 업무 절차를 직접 기획해 도구로 바꾸는 .NET 백엔드 개발자 김진평</h1>
+  <p class="lead">쇼핑몰 통합관리 솔루션에서 쇼핑몰 8곳의 API를 연동했고, 지금은 패션 이커머스에서 C#/.NET과 MS-SQL로 결제 연동, 쇼핑몰 개편, 관리자 도구(백오피스) 개발, 조회 성능 개선을 맡고 있습니다. 아래 일곱 가지가 그 사례입니다.</p>
+  <ul class="scale"><li>회원 <b>약 355만 명</b></li><li>등록 상품 <b>1,000만 개+</b></li><li class="po">일 방문 <b>약 15만 명</b></li><li class="po">일 주문 <b>약 5,600건</b></li><li>소속 개발 파트 <b>3명</b></li></ul>
+  <div class="stack">C# · ASP.NET MVC/Core · MS-SQL · Redis · Vue.js · Claude Code</div>
+  <div class="contact" id="contact" hidden></div>
+ </div>
+ <div class="kpis">
+  <a class="kpi" href="#p2"><b>2분 이상 → 2~15초</b><span>상품 리스트 조회</span><small>1. 상품 리스트·필터 통합과 조회 성능 개선</small></a>
+  <a class="kpi" href="#pa"><b>코드 수정 0</b><span>카드사 즉시할인 설정, 개발자 배포 없이</span><small>2. 전시 어드민 업무도구: 결제 혜택·쿠폰·배지</small></a>
+  <a class="kpi" href="#p6"><b>2.0초 → 0.5초</b><span>메인 응답</span><small>3. 캐시 설계: 조회 조건 해시 키와 장애 대비</small></a>
+  <a class="kpi" href="#p3"><b>355만 건</b><span>회원 초기 동기화</span><small>4. CRM(Blux) 연동: 앱푸시·타깃 푸시·쿠폰 웹훅</small></a>
+  <a class="kpi" href="#p4"><b>결제·취소·대사 연동</b><span>토스페이먼츠 결제</span><small>5. 토스페이먼츠 결제 연동</small></a>
+  <a class="kpi" href="#p1"><b>월 15건 → 3건</b><span>기획전 개발팀 개입</span><small>6. 기획전 제작 자동화와 사내 기획전 빌더</small></a>
+  <a class="kpi" href="#p5"><b>4~5일 → 하루</b><span>디자인 검수 반영</span><small>7. AI로 업무 생산성 개선</small></a>
+ </div>
+</header>
+
+<section class="p" id="p2"><div class="wrap">
+ <h2>1. 상품 리스트·필터 통합과 조회 성능 개선</h2>
+ <div class="meta"><span>2026.05 ~ 2026.11</span><span class="tag">프론트·백엔드·DB 설계·개발 주도</span><span class="tag jd">성능 개선 · MS-SQL</span><span class="tag op">운영 중</span></div>
+ <p class="sum">패션플러스 서브페이지 6개 계열(PC·MO 각 화면 11개)에 제각각이던 상품 리스트를 컴포넌트 하나와 공통 SP로 묶고 쿼리 구조를 다시 짜서, 2페이지부터 최대 2분 넘게 걸리던 조회를 2~15초로 줄였습니다.</p>
+ <ul class="nums"><li><b>최대 2분 이상 → 2~15초</b><span>2페이지 이후 조회, 필터에 따라 다름</span></li><li><b>첫 조회 0.06~14.6초</b><span>필터 조건별 (운영 실측, 2026-11-29)</span></li><li><b>678개</b><span>조건 조합 결과 동일 검증</span></li></ul>
+ <div class="cols">
+  <div><h3>문제</h3><ul><li>서브페이지 6개 계열(PC·MO 각 화면 11개) 하단의 상품 리스트가 페이지마다 필터 옵션과 UI가 달랐고, 비슷한 상품 조회 SP 6종(+내부 Sub SP 6종) 중 하나를 호출해서 같은 로직을 고치려면 여러 곳을 손으로 수정해야 했음</li><li>1페이지는 3~4초였지만 2페이지부터 10초, 필터에 따라 2분 이상 걸려 타임아웃 화면이 떴고, 1·2페이지 사이에 상품이 중복되거나 빠졌음</li></ul></div>
+  <div><h3>판단 근거</h3><ul><li>리스트를 컴포넌트로 만들면 UI가 통일되고, 새 페이지에 리스트를 붙일 때도 최소 작업으로 끝남</li><li>가격·쿠폰·무료배송 필터가 걸리면 기존 쿼리가 무거운 테이블을 전부 조인한 뒤 페이지 상품 수만큼 잘라 냈음. 필터에 필요한 최소 조인으로 상품을 먼저 추린 뒤 무거운 테이블을 붙이는 순서로 바꿈</li><li>이미 있던 상품 집계 테이블을 필터가 걸린 경로에서도 쓰도록 넓히고, 300만 행 이상 테이블은 조인 전에 행 수를 줄여 논리 읽기를 낮춤. 인덱스는 꼭 필요한 것만 추가</li></ul></div>
+  <div><h3>해결 과정</h3><ol><li>서브페이지 6개 계열(PC·MO 각 화면 11개)의 리스트·필터를 Vue 컴포넌트로 만들고, 컨트롤러 10개에 흩어진 리스트 조회 액션 11개(PC·MO 각각)를 공통 컨트롤러 1개의 상품 목록 API·가격 범위 API로 통합, 조회 조건 23개를 규격화</li><li>SP 6종(+Sub 6종)을 범위별 공통 SP 4종과 상품 정보 후처리 SP 1종으로 재설계</li><li>11월에는 하고 서비스 종료로 패션플러스에 들어온 디자이너 브랜드관(하고관, 쇼핑몰 메뉴명 '디자이너스')에 동일한 컴포넌트를 개발하며 SP 4종에 조건별 경로를 나누고, 678개 조건 조합에서 초안과 결과가 같은지 검증</li></ol></div>
+  <div class="res"><h3>결과</h3><ul><li>2페이지 이후 조회 시간 최대 2분 이상 → 2~15초 (필터에 따라 다름)</li><li>필터 조건별 첫 조회 0.06~14.6초 (운영 실측, 2026-11-29)</li><li>페이지마다 달랐던 리스트 UI를 단일 컴포넌트로 통일</li></ul></div>
+ </div>
+ <div class="tw"><table><thead><tr><th>계층</th><th>개편 전</th><th>개편 후</th></tr></thead><tbody>
+  <tr><td>프론트</td><td>서브페이지 6개 계열(PC·MO 각 화면 11개)별 마크업·필터 UI</td><td>공통 리스트·필터 컴포넌트 1개</td></tr>
+  <tr><td>컨트롤러</td><td>컨트롤러 10개에 흩어진 리스트 조회 액션 11개 (PC·MO 각각)</td><td>공통 컨트롤러 1개의 상품 목록 API·가격 범위 API (PC·MO 각각), 조회 조건 23개 규격화</td></tr>
+  <tr><td>서비스</td><td>페이지별 6개 분기</td><td>단일 조회·페이징 경로</td></tr>
+  <tr><td>DB</td><td>페이지별 상품 조회 SP 6종 + 내부 Sub SP 6종</td><td>범위별 공통 SP 4종 + 상품 정보 후처리 SP 1종</td></tr></tbody></table></div>
+ <div class="chart"><figure><figcaption>개선 전 조회 시간 (당시 기록, 초) · 위아래 같은 눈금</figcaption><div data-bars='[["1페이지 (기존)", 4, "3~4초", "b", 120], ["2페이지부터", 10, "10초~", "b", 120], ["필터에 따라", 120, "최대 2분 이상", "b", 120]]'></div></figure><figure><figcaption>개선 후 첫 조회 시간 (초, 운영 실측 2026-11-29) · 위아래 같은 눈금</figcaption><div data-bars='[["필터 없음 · 1,000페이지", 1.5, "1.5초", "a", 120], ["무료배송 · 3페이지", 3.41, "3.4초", "a", 120], ["쿠폰적용 · 2페이지", 10.95, "10.9초", "a", 120], ["상의+쿠폰+무배+가격 · 3페이지", 14.64, "14.6초", "a", 120]]'></div></figure>
+ </div>
+ <div class="shots">
+  <figure data-keep><img data-src="img/after_list.png" alt="전 페이지 공통 컴포넌트와 브랜드 초성 인덱스 필터 (운영 화면)" onerror="ph(this)"><figcaption>After, 전 페이지 공통 컴포넌트와 브랜드 초성 인덱스 필터 (운영 화면)</figcaption></figure>
+ </div>
+ <div class="tech">기술: C# · ASP.NET MVC · Vue 2 · MS-SQL</div>
+</div></section>
+<section class="p" id="pa"><div class="wrap">
+ <h2>2. 전시 어드민 업무도구: 결제 혜택·쿠폰·배지</h2>
+ <div class="meta"><span>2026.10 ~ 2026.11</span><span class="tag">결제 혜택·쿠폰·배지 단독 개발</span><span class="tag jd">업무시스템 · 현업 요구 해결</span><span class="tag op">운영 중</span></div>
+ <p class="sum">매달 코드나 SP에 하드코딩하던 카드사 즉시할인, 행사 쿠폰, 상품 배지를 전시 어드민 설정 화면으로 옮겼습니다. 기획팀이 개발 요청 없이 프로모션을 설정하고, 쿠폰은 한 화면에서 설정·복사하며, 배지는 엑셀로 대량 등록합니다.</p>
+ <ul class="nums"><li><b>엑셀 대량 등록</b><span>상품 배지, 리스트·상세 노출</span></li><li><b>3종 한 화면</b><span>2차·장바구니·선착순 쿠폰 설정</span></li><li><b>SP 5개 · 테이블 1개</b><span>쿠폰 관리 통합</span></li><li><b>코드 수정 0</b><span>카드사 즉시할인 설정, 개발자 배포 없이</span></li></ul>
+ <div class="tech">기술: C# ASP.NET MVC 5 · Razor · Vue 2 · MS-SQL · Redis · FluentScheduler</div>
+</div></section>
+<section class="p" id="p6"><div class="wrap">
+ <h2>3. 캐시 설계: 조회 조건 해시 키와 장애 대비</h2>
+ <div class="meta"><span>2026.04 ~ 2026.09</span><span class="tag">모다아울렛 Redis 도입 단독</span><span class="tag jd">성능 개선 · 운영 안정성</span><span class="tag op">운영 중</span></div>
+ <p class="sum">서버 간 파일 복사 문제로 1대로만 운영하던 서비스를 Redis 공유 캐시로 바꿔 2대 운영으로 전환했습니다. 캐시가 멈춰도 화면이 막히지 않도록 장애 대비를 4단계로 두었습니다.</p>
+ <ul class="nums"><li><b>2.0초 → 0.5초</b><span>모다아울렛 메인 응답</span></li><li><b>1대 → 2대</b><span>서버 운영 대수</span></li><li><b>4단계</b><span>캐시 장애 대비</span></li><li><b>18개 조건</b><span>리스트 4종, 캐시 전후 응답 동일 확인</span></li></ul>
+ <div class="chart"><figure><figcaption>모다아울렛 메인 응답 시간 (초, 막대 길이는 시간에 비례)</figcaption><div data-bars='[["전",2.0,"2.0초","b",2.0],["후",0.5,"0.5초","a",2.0]]'></div></figure></div>
+ <div class="cols">
+  <div><h3>문제</h3><ul><li>서버 간 캐시 파일 복사가 되지 않아, 2대 중 1대로만 운영하던 서비스였음</li><li>모다아울렛 메인 응답이 2.0초 걸렸음(DB 조회)</li></ul></div>
+  <div><h3>판단 근거</h3><ul><li>캐시를 파일이 아닌 Redis로 옮기면 2대가 같은 캐시를 공유할 수 있음</li><li>조회 조건 전체를 정렬·해시해 캐시 키로 쓰면 같은 조건은 같은 키로 모임</li><li>조건 이름과 브랜드·지점 목록 값을 정렬해, 순서가 달라도 같은 조건이면 같은 키가 되게 함</li><li>캐시에는 SP가 돌려준 원본 행을 그대로 두고 화면용 변환은 캐시 밖에서 해서, 화면 모델이 바뀌어도 어긋나지 않게 함. SP가 실패한 결과는 캐시에 남기지 않음</li><li>캐시가 멈춰도 서비스는 계속되어야 하므로 끄는 스위치와 DB 폴백을 둠</li></ul></div>
+  <div class="res"><h3>결과</h3><ul><li>서버 2대 운영, 메인 응답 2.0초 → 0.5초</li><li>상품 리스트 4종, 18개 조건에서 캐시 전후 응답이 같음을 확인</li></ul></div>
+ </div>
+ <div class="tech">기술: Redis · C# · ASP.NET Core · MS-SQL</div>
+</div></section>
+<section class="p" id="p3"><div class="wrap">
+ <h2>4. CRM(Blux) 연동: 앱푸시·타깃 푸시·쿠폰 웹훅</h2>
+ <div class="meta"><span>2025.12 ~ 2026.11</span><span class="tag">단독</span><span class="tag jd">시스템 간 데이터 연계 · 배치 · 외부 연동</span><span class="tag op">운영 중</span><span class="tag op pend">쿠폰 웹훅: 구축 (캠페인 적용 전)</span></div>
+ <p class="sum">외부 CRM 솔루션 Blux를 도입하면서 유저 정보와 행동 이벤트를 연동했습니다. 앱푸시 수신 동의를 받는 기획전 이벤트(선착순 쿠폰 알림 신청)도 연동했습니다.</p>
+ <ul class="nums"><li><b>355만 건</b><span>회원 초기 동기화</span></li><li><b>약 29개</b><span>연동한 행동 이벤트 (Blux 기준)</span></li><li><b>매일 새벽</b><span>상품·회원 변동분 배치 연동</span></li></ul>
+ <div class="cols">
+  <div><h3>문제</h3><ul><li>회사가 계약 비용 절감과 앱 활성화를 위한 CRM 기능 강화를 원해 기존 Amplitude를 걷어내고 Blux 솔루션 도입을 결정했고, 마케팅 툴 연동을 전담하게 됨</li></ul></div>
+  <div><h3>판단 근거</h3><ul><li>유저 정보(성별·연령·보유 쿠폰·구매 이력·좋아요·장바구니 등)와 행동 이벤트 약 29개를 Blux 기준으로 연동</li></ul></div>
+  <div><h3>해결 과정</h3><ol><li><b>데이터 연동 (2025.12 ~)</b>: 회원 355만 건 초기 동기화, 매일 새벽 상품·회원 변동분 배치 연동, 행동 이벤트 약 29개 연동으로 조건별 타깃 푸시 기반 마련</li><li><b>쿠폰 연계</b>: 장바구니 쿠폰 발급을 위한 웹훅용 API를 만들어 CRM 웹훅으로 타깃 푸시와 쿠폰 발급을 함께 실행할 수 있게 함</li><li><b>푸시 동의 연계</b>: 2026-11 블랙프라이데이 기획전에 선착순 쿠폰 알림 신청 토글(앱 전용)을 넣어 앱푸시 수신 동의를 받고 Blux 동의값에 동기화</li><li><b>앱 알림함</b>: 모바일 마이페이지 알림함에 Blux 발송 이력(최근 14일, 최대 50건)을 불러와 보여 주도록 연동</li></ol></div>
+  <div class="res"><h3>결과</h3><ul><li>앱푸시 수신 동의를 받는 기획전 이벤트 등 프로모션에서 활용</li><li>회원 355만 건 동기화와 일 배치로 조건별 타깃 푸시 기반 마련</li></ul></div>
+ </div>
+ <div class="tech">기술: C# · ASP.NET · MS-SQL · 배치 · Webhook</div>
+</div></section>
+<section class="p" id="p4"><div class="wrap">
+ <h2>5. 토스페이먼츠 결제 연동</h2>
+ <div class="meta"><span>2025.07 ~ 2025.08</span><span class="tag">단독 개발</span><span class="tag jd">외부 API 연동 · 거래대사 배치</span><span class="tag op">운영 중</span></div>
+ <p class="sum">나이스페이 중심이던 결제수단에 토스페이먼츠 퀵계좌이체를 추가했습니다. 인증·승인·자동취소·부분취소를 단독으로 개발하고, 기존 취소·거래대사 배치에 토스 거래를 연결했습니다.</p>
+ <ul class="nums"><li><b>SP 7개</b><span>회원·비회원 인증·승인·현금영수증 조회</span></li><li><b>4가지</b><span>인증 · 승인 · 자동취소 · 부분취소</span></li><li><b>기존 배치 연결</b><span>취소·거래대사 배치에 토스 거래 포함</span></li></ul>
+ <div class="cols">
+  <div><h3>문제</h3><ul><li>결제수단이 나이스페이 중심이었음</li></ul></div>
+  <div><h3>판단 근거</h3><ul><li>수수료가 낮고 선할인 프로모션을 지원하는 토스페이먼츠 퀵계좌이체를 결제수단에 추가</li></ul></div>
+  <div><h3>해결 과정</h3><ol><li>인증·승인 흐름 개발</li><li>자동취소·부분취소 개발</li><li>기존 취소·거래대사 배치에 토스 거래를 연결</li></ol></div>
+  <div class="res"><h3>결과</h3><ul><li>인증·승인·자동취소·부분취소를 단독으로 개발해 오픈</li><li>기존 취소·거래대사 배치 구조를 그대로 두고 토스 거래를 연결</li></ul></div>
+ </div>
+ <div class="tech">기술: C# · ASP.NET · MS-SQL · 토스페이먼츠 API</div>
+</div></section>
+<section class="p" id="p1"><div class="wrap">
+ <h2>6. 기획전 제작 자동화와 사내 기획전 빌더</h2>
+ <div class="meta"><span>2026.07 ~ 2026.11</span><span class="tag">단독 기획·개발·운영</span><span class="tag jd">반복 업무 자동화 · 사용자 불편 해결</span><span class="tag op">운영 중</span></div>
+ <p class="sum">개발팀이 월 최대 15건씩 만들던 기획전을 디자이너가 전시 어드민에서 직접 조립하도록 바꿨습니다. 지금 개발팀이 손대는 기획전은 월 3건 수준이고, 빌더만으로 되는 중소 기획전은 개발 시간이 0입니다.</p>
+ <ul class="nums"><li><b>월 15건 → 3건</b><span>개발팀 개입</span></li><li><b>약 4시간 → 30분</b><span>조립 스킬, 건당</span></li><li><b>0</b><span>빌더만으로 되는 중소 기획전의 개발 시간</span></li><li><b>4개 부서</b><span>11월 권한 확대</span></li></ul>
+ <div class="cols">
+  <div><h3>문제</h3><ul><li>기획전은 디자인팀이 기획서를 받아 이미지와 HTML을 만들면, 개발자가 상품 템플릿에 주력 상품 조회를 넣어 구좌를 채운 뒤 전시 어드민에 올리는 구조였음</li><li>2026년 5월부터 기획전 제작을 전담했는데 많게는 월 15건, 1건에 약 4시간이 걸렸음</li></ul></div>
+  <div><h3>판단 근거</h3><ul><li>템플릿이 정해져 있어 같은 조립을 반복하는 일이라 Claude Code 스킬에 맞는다고 판단</li><li>스킬로 30분까지 줄였지만 CSS 보정, 디자이너의 템플릿 오기입, 수정할 때마다 파일을 주고받는 일이 남음. 개발자가 조립하는 한 이 왕복은 없어지지 않는다고 보고, 디자이너가 직접 조립하는 빌더를 지시 없이 기획</li></ul></div>
+  <div><h3>해결 과정과 시행착오</h3><ol>
+   <li><b>7월, 조립 스킬</b>: 디자인팀이 HTML에 이미지 URL과 주력 상품 번호를 토큰으로 넣으면, 템플릿 규격대로 스타일과 스크립트까지 자동 조립. 건당 약 4시간 → 30분</li>
+   <li><b>8월, 빌더 기획</b>: 템플릿 선택, 실시간 미리보기, 완성 전 점검으로 디자이너가 개발자 없이 끝낼 수 있는 범위를 정함</li>
+   <li><b>9월, 조립 엔진</b>: AI 조립 프로토타입을 먼저 시험했지만 응답 속도가 실무에 맞지 않아, AI 없이 브라우저에서 규칙대로 조립하는 엔진(Vue 컴포넌트 26개)으로 다시 설계</li>
+   <li><b>9월, 완성 전 점검</b>: 필수 항목·이미지 경로·타이머 기간·섹션 중복을 검사하고 실패하면 다운로드 차단. 9월 중순 웹디자인팀 시연(지적 5건 반영), 10월 초 운영 반영</li>
+   <li><b>10~11월, 운영 반영</b>: 디자인팀 요청과 검수를 두 차례 반영하고 저장·불러오기·복사 추가, 11월 개발·웹디자인·서비스기획·편성 4개 부서로 권한 확대</li></ol></div>
+  <div class="res"><h3>결과</h3><ul><li>개발팀 개입 월 최대 15건 → 3건 수준, 빌더만으로 되는 중소 기획전은 개발 시간 0</li><li>디자인팀과 HTML 파일을 주고받던 절차가 없어졌고, 실시간 미리보기와 완성 전 점검으로 템플릿 오기입을 막음</li><li>템플릿을 벗어나는 대형 기획전만 빌더로 만든 뒤 개발팀이 보정</li></ul></div>
+ </div>
+ <div class="chart">
+  <figure><figcaption>개발팀 개입 기획전 (월, 막대 길이는 건수에 비례)</figcaption><div data-bars='[["전 (월 최대)",15,"15건","b",15],["후 (평소)",3,"3건 수준","a",15]]'></div></figure>
+  <figure><figcaption>기획전 조립 시간 (건당, 분 단위로 환산해 비례)</figcaption><div data-bars='[["전",240,"약 4시간","b",240],["후",30,"약 30분","a",240]]'></div></figure>
+ </div>
+ <div class="shots">
+  <figure data-keep><img data-src="img/skill_result.png" alt="스킬 실행 후, 규격대로 자동 조립된 기획전" onerror="ph(this)"><figcaption>스킬 실행 후, 규격대로 자동 조립된 기획전</figcaption></figure>
+  <figure data-keep><img data-src="img/builder_check.png" alt="기획전 빌더 완성 전 점검 화면" onerror="ph(this)"><figcaption>기획전 빌더, 완성 전 점검 화면</figcaption></figure>
+ </div>
+ <div class="tech">기술: C# ASP.NET MVC 5 · Vue 2 · MS-SQL · Claude Code Skills</div>
+</div></section>
+<section class="p" id="p5"><div class="wrap">
+ <h2>7. AI로 업무 생산성 개선</h2>
+ <div class="meta"><span>2025.10 ~ 현재</span><span class="tag">단독·주도 (팀 공용 작업 환경 중 본인이 만든 부분)</span><span class="tag jd">AI 활용 · 업무 자동화</span><span class="tag op">사내 사용 중</span></div>
+ <p class="sum">디자인 검수 반영에 4~5일 걸리던 일을 하루에 끝내는 스킬과, PPT 기획서를 개발 명세로 바꾸는 플러그인을 만들었습니다.</p>
+ <ul class="nums"><li><b>4~5일 → 하루</b><span>디자인 검수 반영 (스킬 2회 실행)</span></li><li><b>약 4시간 → 30분</b><span>기획전 HTML 조립, 건당</span></li><li><b>78일 · 15주</b><span>2026-08부터 업무보고 초안 자동 생성</span></li><li><b>32명</b><span>사내 AI 활용 설문</span></li></ul>
+ <div class="cols">
+  <div><h3>문제</h3><ul><li>디자인 검수 수정 요청이 텍스트 파일이나 캡처에 표시한 형태로 와서 양쪽 모두 피로했고, 의도와 다른 수정이 생겨 반영에 4~5일이 걸렸음</li><li>PPT 기획서는 개발에 바로 쓸 만큼 요구사항이 명확하지 않아, 개발 전에 다시 정리해야 했음</li></ul></div>
+  <div><h3>판단 근거</h3><ul><li>개발팀장이 만든 크롬 확장으로 디자인팀이 페이지 요소를 골라 수정 규격을 직접 남기게 되면서, 요청이 명확해졌으니 반영은 자동화할 수 있다고 판단</li><li>수정이 맞는지는 눈으로 보지 않고 실제 화면을 재서 확인하게 함</li><li>기획서 분석을 모델 하나에 맡기면 틀린 해석이 그대로 남아서, 서로 다른 모델이 따로 분석해 교차하도록 함</li></ul></div>
+  <div><h3>해결 과정</h3><ol><li><b>디자인 검수 반영 스킬</b>: 검수 작업 번호를 받으면 요청을 읽어 PC·MO 스타일에 반영 → 개발서버 배포 → 수정 전 화면과 실측 대조 → 틀어진 곳이 없어질 때까지 재수정을 반복</li><li><b>기획서 변환 플러그인</b>: 서로 다른 모델의 분석 에이전트들이 기획서를 따로 분석 → 사용자 인터뷰로 결정 사항 확정 → AS-IS/TO-BE 화면 예시, 결정 사항, 작업 단위가 담긴 결과 화면 생성</li><li><b>그 밖의 자동화</b>: 기획전 조립 스킬(1번 프로젝트), 일일·주간 업무보고 초안 자동 생성, 운영 반영 후 사내 공지 스킬, 매달 PG 정산 금액이 안 맞을 때 조회 쿼리만으로 주문번호까지 좁혀 찾는 정산 차액 추적 스킬</li></ol></div>
+  <div class="res"><h3>결과</h3><ul><li>프로젝트 이후 웹 프론트 디자인 검수를 Claude Code 스킬로 단축 (4~5일 → 하루)</li><li>기획전 HTML 조립을 스킬로 자동화 (건당 약 4시간 → 30분, 1번 프로젝트의 앞 단계)</li><li>커밋·AI 작업 기록 기반 업무보고 초안 자동 생성 (2026-08부터 일일 78일치·주간 15주치)</li><li>사내 AI 활용 설문(32명) 후, 활용이 어려운 직원 인터뷰를 거쳐 접근성 개선 시작</li></ul></div>
+ </div>
+ <div class="chart">
+  <figure><figcaption>디자인 검수 반영 (일, 전은 4~5일 중 5일 기준으로 그림)</figcaption><div data-bars='[["전",5,"4~5일","b",5],["후",1,"하루","a",5]]'></div></figure>
+ </div>
+ <div class="shots">
+  <figure data-keep><img data-src="img/review_skill.png" alt="디자인 검수 반영 스킬, 검수 요청 반영 전과 후 (장바구니 상단 안내 띠)" onerror="ph(this)"><figcaption>디자인 검수 반영 스킬, 반영 전과 후 (장바구니 상단 안내 띠)</figcaption></figure>
+  <figure data-keep><img data-src="img/harness.png" alt="AI 하네스 구성 (자료 예정)" onerror="ph(this)"><figcaption>AI 하네스 구성 (자료 예정)</figcaption></figure>
+  <figure data-keep><img data-src="img/plugin_result.png" alt="기획서 변환 플러그인 결과 화면, 작업 단위·결정 사항·영향 범위 (내부 메모는 흐림 처리)" onerror="ph(this)"><figcaption>기획서 변환 플러그인 결과 화면, 작업 단위·결정 사항·영향 범위 (내부 메모는 흐림 처리)</figcaption></figure>
+ </div>
+ <div class="tech">기술: Claude Code (Skills / Plugins / Hooks) · Gemini · PowerShell</div>
+</div></section>
+
+
+
+
+
+
+
+
+
+
+<section class="p" id="side"><div class="wrap">
+ <h2>그 밖에: 개인 사이드 프로젝트 MdLens</h2>
+ <div class="meta"><span>2026.11 ~ 진행중</span><span class="tag">지인 요청 개인 프로젝트</span><span class="tag">본업과 무관</span><span class="tag">허가한 기기만 접근</span><span class="tag jd">AI 에이전트 · 운영 자동화</span></div>
+ <p class="sum">홈쇼핑사에 근무하는 지인이 공개 TV 홈쇼핑 방송을 다시 보며 복기하는 일을 집에서도 폰·PC로 할 수 있도록 만든 개인 프로젝트입니다. 본업(패션 이커머스 개발)과는 별개로, AI 코딩 에이전트(Claude Code, Antigravity)와 함께 .NET 10으로 만들고 맥미니 홈서버에서 운영합니다. 영상을 자동으로 모아 AI가 요약과 핵심 멘트 초안을 만들고, 사람이 확인하는 구조입니다.</p>
+ <ul class="nums"><li><b>.NET 10</b><span>웹 서비스 + 테스트 프로젝트</span></li><li><b>GitHub Actions</b><span>셀프호스트 러너로 배포</span></li><li><b>Grafana·Alertmanager</b><span>모니터링과 알림, 롤백·스모크 테스트 스크립트</span></li></ul>
+ <div class="shots" id="side-shots">
+  <figure data-keep><img src="img/md_ai.png" alt="AI 분석 결과 화면" onerror="ph(this)"><figcaption>AI 분석 결과 (시각 · 멘트 유형 · 화자 · 반응 배수). 방송 영상은 흐리게 가렸고, 쇼호스트 이름은 A·B로, 채널명은 "홈쇼핑 채널"로 바꿨습니다</figcaption></figure>
+  <figure data-keep><img src="img/md_sales.png" alt="판매 추이 화면" onerror="ph(this)"><figcaption>판매 추이 그래프 (홈쇼핑 채널 지표, 수치와 영상은 흐리게 가림)</figcaption></figure>
+ </div>
+ <ul class="tech" style="order:12;list-style:none;padding:0;margin-top:14px;display:grid;gap:4px"><li style="font-size:13px;color:var(--muted)">고정 프롬프트와 JSON 스키마로 AI 출력 형식을 강제하고, 근거 시각이 없는 항목은 화면에서 숨김</li><li style="font-size:13px;color:var(--muted)">영상 속 대사를 명령이 아닌 데이터로 취급하고, 클립과 스키마만 있는 격리 폴더에서 읽기 전용으로 실행해 프롬프트 주입을 방어</li></ul>
+
+<div class="story sidemon" style="order:11"><div class="st st-s"><div class="st-h"><span class="st-k">운영</span><span class="st-t">홈 서버 모니터링</span><span class="st-d">2026.11~</span></div><div class="st-b"><ul>
+<li>MdLens를 맥미니 홈서버에서 운영하며 직접 구성한 모니터링입니다. Homebrew로 설치한 Prometheus·Grafana·Alertmanager·node_exporter·blackbox exporter를 launchd로 상시 실행합니다.</li>
+<li>수집: Prometheus가 15초 간격으로 MdLens 앱(/metrics)과 맥미니 호스트(CPU·메모리·디스크·네트워크)를 수집하고, 앱 /health는 blackbox exporter로 30초마다 확인합니다.</li>
+<li>대시보드: Grafana 「MdLens 녹화·분석」(앱 상태, 녹화·분석 건수, 응답 시간, 폴더별 디스크, 알림 이력)과 「홈랩 하드웨어」(CPU·메모리·디스크·서비스 상태·업타임).</li>
+<li>알림: 서비스 중단, 녹화 시작 누락·실패, 디스크·메모리 부족, 인증 만료 등 경보 규칙 20여 개를 Alertmanager에서 카카오톡 나에게 보내기로 전송합니다. 접근은 Tailscale 사설망에서만 가능합니다.</li></ul>
+<div class="st-v"><div class="stg c1 w1"><figure class="stf"><div class="stw"><img src="img/home_grafana_mdlens.png" alt="MdLens 녹화·분석 Grafana 대시보드"></div><figcaption>맥미니 Grafana 「MdLens 녹화·분석」 대시보드(최근 24시간). 접속 주소·호스트 이름은 화면에 나오지 않음</figcaption></figure></div></div></div></div></div>
+</div></section>
+<section class="p" id="stack"><div class="wrap">
+ <h2>기술 스택</h2>
+ <div class="meta"><span class="tag jd">C#/.NET · MS-SQL · Redis · AI 활용</span></div>
+ <div class="stk">
+  <div><b>백엔드</b><span>C#, ASP.NET MVC, ASP.NET Core, Razor</span></div>
+  <div><b>데이터</b><span>MS-SQL, Redis</span></div>
+  <div><b>프론트</b><span>JavaScript, Vue.js, HTML/CSS</span></div>
+  <div><b>클라우드·AI</b><span>Azure OpenAI, Claude Code</span></div>
+  <div><b>모니터링</b><span>Grafana, Prometheus</span></div>
+ </div>
+</div></section>
+</main>
+<footer class="wrap"><span id="foot">이력서·경력기술서는 지원서에 첨부된 PDF를 참고해 주세요.</span></footer>
+<script>
+// 공개 전 승인 필요: 값이 비어 있으면 화면에 나타나지 않는다.
+var CONTACT={email:"jinpyeong93@gmail.com",phone:"",github:"https://github.com/Dante6327",blog:""};
+(function(){
+  var c=document.getElementById("contact"),p=[];
+  if(CONTACT.email)p.push(CONTACT.email);
+  if(CONTACT.phone)p.push(CONTACT.phone);
+  if(CONTACT.github)p.push('<a href="'+CONTACT.github+'" rel="noopener">'+CONTACT.github.replace(/^https?:\/\//,"")+'</a>');
+  if(CONTACT.blog)p.push('<a href="'+CONTACT.blog+'" rel="noopener">'+CONTACT.blog.replace(/^https?:\/\//,"")+'</a>');
+  if(p.length){c.innerHTML=p.join(" · ");c.hidden=false}
+  document.querySelectorAll("[data-bars]").forEach(function(el){
+    JSON.parse(el.getAttribute("data-bars")).forEach(function(r){
+      var row=document.createElement("div");row.className="row";
+      var l=document.createElement("span");l.textContent=r[0];
+      var t=document.createElement("div");t.className="track";
+      var b=document.createElement("div");b.className="bar "+r[3];b.style.width="calc((100% - 92px) * "+(r[1]/r[4])+")";
+      var v=document.createElement("span");v.textContent=r[2];
+      t.appendChild(b);t.appendChild(v);row.appendChild(l);row.appendChild(t);el.appendChild(row);
+    });
+  });
+})();
+window.ph=function ph(img){var f=img.closest("figure");if(f&&f.hasAttribute("data-keep")){var p=img.getAttribute("src")||img.getAttribute("data-src")||"";var d=document.createElement("div");d.className="ph";d.innerHTML="<div><b>IMAGE</b> · "+img.alt+"<br><small>"+p+"</small></div>";img.replaceWith(d);}else if(f){f.remove();var sh=document.querySelector(".shots:empty");}};
+document.querySelectorAll(".cols").forEach(function(c){Array.prototype.forEach.call(c.children,function(d){var h=d.querySelector("h3");if(h&&h.textContent.indexOf("해결")===0){var w=document.createElement("div");w.className="steps-w";var det=document.createElement("details");det.className="steps";var sm=document.createElement("summary");sm.textContent=h.textContent;h.remove();var inn=document.createElement("div");inn.className="in";while(d.firstChild)inn.appendChild(d.firstChild);det.appendChild(sm);det.appendChild(inn);w.appendChild(det);d.replaceWith(w);}});});
+window.addEventListener("load",function(){document.querySelectorAll(".shots").forEach(function(x){if(!x.children.length)x.remove();});});
+
+
+
+(function(){
+var PREVIEW=true; /* SKELETON mode: false로 바꾸면 비어 있는 자리는 숨김 */
+function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function flow(rows){var w=E("div","fl");rows.forEach(function(r){var d=E("div","fl-row "+r.c);d.appendChild(E("div","lab",r.t));r.s.forEach(function(x,i){if(i)d.appendChild(E("i",null,"→"));d.appendChild(E("span","node",x));});if(r.n)d.appendChild(E("div","note",r.n));w.appendChild(d);});return w;}
+function gantt(g){var w=E("div","gt");var ax=E("div","ax");ax.appendChild(E("div"));var t=E("div","t");g.ticks.forEach(function(k){var s=E("span",null,k[1]);s.style.left=(k[0]/g.max*100)+"%";t.appendChild(s);});ax.appendChild(t);w.appendChild(ax);
+g.rows.forEach(function(r){var d=E("div","r");d.appendChild(E("div","n",r[0]));var tr=E("div","tr");tr.style.setProperty("--step",(100/g.cells)+"%");var b=E("div","bar2"+(r[3]?" b":""));b.style.left=(r[1]/g.max*100)+"%";b.style.width=((r[2]-r[1])/g.max*100)+"%";b.title=r[4]||r[0];tr.appendChild(b);d.appendChild(tr);w.appendChild(d);});return w;}
+function ba(o){var box=E("div","ba");var tabs=E("div","tabs");tabs.setAttribute("role","tablist");var view=E("div","view");box.appendChild(tabs);box.appendChild(view);var items=o.items,loaded=0,cur=0;
+function show(i){cur=i;Array.prototype.forEach.call(tabs.children,function(b,j){b.setAttribute("aria-selected",j===i?"true":"false");});view.innerHTML="";var it=items[i];if(it.ok){var el=it.video?E("video"):E("img");el.src=it.src;if(it.video){el.controls=true;el.muted=true;el.playsInline=true;}else el.alt=it.label;view.appendChild(el);}else {var ph=E("div","ph2");ph.innerHTML="<div><b>IMAGE</b> · "+it.label+"<br><small>"+it.src+"</small></div>";view.appendChild(ph);}}
+items.forEach(function(it,i){var b=E("button",null,it.label);b.type="button";b.setAttribute("role","tab");b.onclick=function(){show(i)};tabs.appendChild(b);var probe=it.video?document.createElement("video"):new Image();var done=function(ok){it.ok=ok;loaded+=ok?1:0;it.p=1;if(items.every(function(x){return x.p})){if(loaded||PREVIEW){box.dataset.ready=1;var first=items.findIndex(function(x){return x.ok});show(first<0?0:first);}else box.remove();}};
+if(it.video){probe.onloadedmetadata=function(){done(true)};probe.onerror=function(){done(false)};probe.src=it.src;}else{probe.onload=function(){done(true)};probe.onerror=function(){done(false)};probe.src=it.src;}});
+return box;}
+var V={
+p1:{flow:[{c:"b",t:"기존: 개발자가 조립",s:["디자인팀이 HTML 작성","개발자가 상품 템플릿에 주력 상품 조회를 넣어 구좌를 채움","전시 어드민에 업로드","수정 요청마다 파일 왕복"],n:"기획전 1건에 약 4시간 (조립 스킬 도입 후 약 30분)"},{c:"a",t:"빌더: 디자이너가 직접 조립",s:["템플릿 선택","실시간 미리보기","완성 전 점검 (필수 항목·이미지 경로·타이머 기간·섹션 중복)","통과해야 저장·내려받기"],n:"템플릿을 벗어나는 대형 기획전만 빌더로 만든 뒤 개발팀이 보정"}],
+ gantt:{max:5,cells:5,ticks:[[0.5,"7월"],[1.5,"8월"],[2.5,"9월"],[3.5,"10월"],[4.5,"11월"]],rows:[["조립 스킬",0,1,0,"7월, 건당 약 4시간 → 30분"],["빌더 기획",1,2,0,"8월, 약 1개월"],["조립 엔진·완성 전 점검",2,3,0,"9월, 중순 시연 · 10월 초 운영"],["운영 반영·4개 부서 확대",3,5,0,"10~11월"]]},
+ ba:[{label:"기존 (파일 왕복)",src:"img/ba_p1_before.png"},{label:"빌더 화면",src:"img/builder_check.png"},{label:"시연 영상",src:"img/demo_p1.mp4",video:1}]},
+p2:{ba:[{label:"Before (기존 리스트)",src:"img/ba_p2_before.png"},{label:"After (공통 컴포넌트)",src:"img/after_list.png"},{label:"운영 실측 캡처 (브라우저 Network 탭)",src:"img/ba_p2_net.png"}]},
+p3:{flow:[{c:"a",t:"Blux",s:["회원 355만 건 초기 동기화","매일 새벽 상품·회원 변동분 배치","행동 이벤트 약 29개","앱푸시 발송 · CRM 웹훅 → 쿠폰 발급 API"],n:"기획전에 앱푸시 수신 동의 토글(선착순 쿠폰 알림 신청)을 넣어 동의 수집"},{c:"a",t:"쿠폰 발급 웹훅",s:["Blux가 웹훅 호출","헤더 키 인증","장바구니 쿠폰 즉시 발급","상대 시스템 재시도 규약에 맞춘 응답 코드 (200·409·422·429·503)"],n:"타깃 푸시와 쿠폰 발급을 한 번에 실행할 수 있도록 연동 (캠페인 적용 준비)"}],
+ gantt:{max:26,cells:13,ticks:[[0,"2024.10"],[3,"2025.01"],[9,"2025.07"],[14,"2025.12"],[21,"2026.07"],[25.5,"2026.11"]],rows:[["Blux 이전·연동",14,26,0,"2025.12 ~ 2026.11"]]},
+ ba:[{label:"앱푸시 발송 화면",src:"img/ba_p3_push.png"},{label:"앱푸시 동의 토글 (기획전)",src:"img/ba_p3_event.png"}]},
+p4:{flow:[{c:"a",t:"결제 처리 흐름",s:["인증","승인","자동취소 · 부분취소","기존 취소·일대사 배치(동료가 만든 틀)에 토스 처리기 추가"],n:"오픈 전에는 테스터 계정에만 노출해 검증 후 오픈"},{c:"a",t:"운영 처리",s:["승인 오류 시 자동 취소","요청 시 부분취소","기존 취소·일대사 배치에 토스 거래 포함 (결제사와 자사 거래 내역 매일 대조)","현금영수증 조회"]}],
+ ba:[{label:"결제 화면",src:"img/ba_p4_pay.png"},{label:"거래대사 결과",src:"img/ba_p4_recon.png"}]},
+side:{flow:[{c:"a",t:"AI 분석 흐름",s:["영상 자동 수집","AI 분석","요약 카드 · 핵심 멘트 · 화면 자막 초안","근거 시각이 없으면 숨김","사람이 확인"],n:"분석 결과는 초안으로만 보여주고, 근거(시각·인용)가 없는 항목은 화면에 표시하지 않음"},{c:"a",t:"AI 사용 원칙",s:["구독 계정 우선","로그인이 풀리면 화면에 표시","예비 공급자는 하루 상한 안에서만 사용","사용량 기록"]}]},
+p6:{},
+p5:{flow:[{c:"a",t:"디자인 검수 반영 스킬",s:["디자인팀이 크롬 확장으로 요소별 수정 요청","스킬이 요청대로 수정 (PC·MO)","개발서버 배포","수정 전 화면과 실측 대조","틀어진 곳이 없어질 때까지 재수정"],n:"4~5일 → 하루 (스킬 2회 실행)"},{c:"a",t:"기획서 변환 플러그인",s:["PPT 기획서","서로 다른 모델의 분석 에이전트가 따로 분석","교차 검토","사용자 인터뷰로 결정 사항 확정","AS-IS/TO-BE 화면·결정 사항·작업 단위가 담긴 개발 명세"]}],
+ ba:[{label:"검수 스킬 전·후",src:"img/review_skill.png"},{label:"하네스 구성",src:"img/harness.png"},{label:"플러그인 결과",src:"img/plugin_result.png"}]}
+};
+Object.keys(V).forEach(function(id){var sec=document.getElementById(id);if(!sec)return;var wrap=sec.querySelector(".wrap");var v=V[id];var z=E("div","viz");
+if(v.flow){var a=E("div");a.appendChild(E("div","vz-h","처리 흐름"));a.appendChild(flow(v.flow));z.appendChild(a);}
+if(0&&v.gantt){var g=E("div");g.appendChild(E("div","vz-h","진행 일정"));g.appendChild(gantt(v.gantt));z.appendChild(g);}
+if(v.ba){var b=E("div");b.appendChild(E("div","vz-h","Before / After · 화면"));var box=ba({items:v.ba.map(function(x){return {label:x.label,src:x.src,video:x.video}})});b.appendChild(box);z.appendChild(b);var chk=setInterval(function(){if(!box.parentNode){b.remove();clearInterval(chk);}else if(box.dataset.ready)clearInterval(chk);},300);setTimeout(function(){clearInterval(chk)},8000);}
+wrap.appendChild(z);});
+})();
+
+(function(){
+function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+var DELTA={p1:[["−80%"],["약 −88%"]],p2:[[],[]],p5:[["−80%"]]};
+document.querySelectorAll("section.p").forEach(function(sec){var wrap=sec.querySelector(".wrap");var h=wrap.querySelector("h2");
+if(h){var m=h.textContent.match(/^(\d+)\.\s*/);if(m){var n=m[1].length<2?"0"+m[1]:m[1];h.textContent=h.textContent.replace(m[0],"");var ix=E("div","idx",n);wrap.insertBefore(ix,wrap.firstChild);}}
+var d=DELTA[sec.id];if(d){var figs=wrap.querySelectorAll(".chart figure");d.forEach(function(arr,i){var cap=figs[i]&&figs[i].querySelector("figcaption");if(!cap)return;arr.forEach(function(t){cap.appendChild(E("span","dl",t));});});}
+/* .lbl dividers omitted for clean editorial layout */
+});
+})();
+
+(function(){if(location.search.indexOf("print")>-1){document.querySelectorAll("details.steps").forEach(function(d){d.open=true});}
+window.addEventListener("beforeprint",function(){document.querySelectorAll("details.steps").forEach(function(d){d.open=true});});})();
+
+(function(){var secs=document.querySelectorAll("section.p");var n=secs.length;secs.forEach(function(sec,i){var w=sec.querySelector(".wrap");var b=document.createElement("div");b.className="ph-bar";var a=document.createElement("span");a.innerHTML="<b>김진평</b> · 백엔드 개발자 포트폴리오";var c=document.createElement("span");c.textContent=(i+1<10?"0":"")+(i+1)+" / "+(n<10?"0":"")+n;b.appendChild(a);b.appendChild(c);w.insertBefore(b,w.firstChild);});})();
+
+(function(){
+function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function arch(o){var w=E("div","arch");if(o.head){var h=E("div","ar"+(o.rows[0].length===2?" one":""));h.appendChild(E("div","hd",o.head[0]));if(o.rows[0].length===3){h.appendChild(E("div","hd",o.head[1]));h.appendChild(E("div"));h.appendChild(E("div","hd",o.head[2]));}else h.appendChild(E("div","hd",o.head[1]));w.appendChild(h);}
+o.rows.forEach(function(r){var d=E("div","ar"+(r.length===2?" one":""));d.appendChild(E("div","lb",r[0]));if(r.length===3){d.appendChild(E("div","bx b",r[1]));d.appendChild(E("div","ay","→"));d.appendChild(E("div","bx a",r[2]));}else d.appendChild(E("div","bx a",r[1]));w.appendChild(d);});return w;}
+var A={
+p1:{title:"구성",o:{head:["계층","구성"],rows:[["사용자","디자이너(웹디자인·서비스기획·편성 등 4개 부서)가 개발자 없이 직접 조립"],["화면 (Vue 2)","템플릿 선택 · 실시간 미리보기 · 완성 전 점검 · 저장·불러오기·복사. 조립 엔진은 Vue 컴포넌트 26개, AI 없이 브라우저에서 규칙대로 조립"],["서버 (ASP.NET MVC 5)","전시 어드민 안에서 제공, 부서별 권한 관리, 저장·불러오기·복사용 SP 5개 (MS-SQL)"],["산출물","완성 전 점검(필수 항목·이미지 경로·타이머 기간·섹션 중복)을 통과해야 내려받기"]]}},
+side:{title:"만든 이유와 운영 방식",o:{head:["구분","내용"],rows:[["목적","홈쇼핑사에 근무하는 지인의 방송 복기를 집에서도 폰·PC로 할 수 있도록 만든 서비스 (공개 TV 방송 영상 기준, 본업과 무관한 개인 프로젝트)"],["수집","방송 시작 1분 전부터 종료 2분 후까지 자동 녹화. HEVC 480p로 압축해 시간당 약 121MB"],["보관","최근 3일은 맥미니에 두고, 분석이 끝나 3일이 지난 영상만 개인 Google Drive로 옮김. 크기·MD5 검증 후 로컬 삭제, 근거 캡처와 썸네일은 로컬 보관"],["분석","AI가 요약 카드, 소구점 멘트, 화면 자막, 심의 확인 후보를 초안으로 생성. 사람이 확인하고, 근거 시각이 없는 항목은 숨김"],["접근 제어","허가한 기기만 접근 가능. 비공개망(Tailscale)에 등록한 기기에서만 접속하고 외부 공유·재배포는 없음. Drive는 앱이 만든 폴더만 접근하는 최소 권한(drive.file)"]]}}
+};
+Object.keys(A).forEach(function(id){var sec=document.getElementById(id);if(!sec)return;var z=sec.querySelector(".viz");if(!z)return;var d=E("div");d.appendChild(E("div","vz-h",A[id].title));d.appendChild(arch(A[id].o));z.insertBefore(d,z.firstChild);});
+})();
+
+(function(){
+var PREVIEW=true; /* SKELETON mode: false로 바꾸면 비어 있는 자리는 숨김 */
+function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+var STEPS=[
+ {h:"① 토큰 + 조립 스킬",m:"7월",ul:["디자인팀이 HTML에 이미지 URL과 주력 상품 번호를 토큰으로 입력","스킬이 토큰을 읽어 템플릿 규격대로 스타일과 스크립트까지 자동 조립"],rs:"건당 약 4시간 → 약 30분",ng:"남은 문제: CSS 보정, 템플릿 오기입, 수정마다 파일 왕복",slot:{type:"code",file:"token_sample.txt",label:"토큰 입력 예시 (HTML)"},img:["img/skill_result.png","스킬 실행 결과"]},
+ {h:"② 빌더 기획",m:"8월",ul:["개발자 조립이 남아 있는 한 파일 왕복은 없어지지 않는다고 판단","디자이너가 개발자 없이 끝낼 수 있는 범위를 정함: 템플릿 선택 · 실시간 미리보기 · 완성 전 점검"],rs:"약 1개월 기획, 지시 없이 스스로 시작",slot:null},
+ {h:"③ 조립 엔진 + 점검",m:"9월",ul:["AI 조립 프로토타입은 응답 속도가 실무에 맞지 않아 폐기","AI 없이 브라우저에서 규칙대로 조립하는 엔진 (Vue 컴포넌트 26개)","완성 전 점검(필수 항목·이미지 경로·타이머 기간·섹션 중복) 실패 시 내려받기 차단"],rs:"9월 중순 시연 · 10월 초 운영 반영 · 11월 4개 부서 확대",slot:{type:"img",file:"img/builder_check.png",label:"빌더 화면 · 완성 전 점검"}}
+];
+var sec=document.getElementById("p1");if(!sec)return;var z=sec.querySelector(".viz");if(!z)return;
+var box=E("div");box.appendChild(E("div","vz-h","토큰에서 빌더까지"));var g=E("div","evo");
+STEPS.forEach(function(st){var c=E("div","st");var h=E("div","sh",st.h);h.appendChild(E("small",null,st.m));c.appendChild(h);var b=E("div","sb");var ul=E("ul");st.ul.forEach(function(t){ul.appendChild(E("li",null,t));});b.appendChild(ul);if(st.ng)b.appendChild(E("div","ng",st.ng));b.appendChild(E("div","rs",st.rs));c.appendChild(b);
+if(st.slot){var sl=E("div","sl");var done=false;
+ function ph(){if(PREVIEW){var q=E("div","ph3");q.innerHTML="<b>"+(st.slot.type==="code"?"CODE":"IMAGE")+"</b> · "+st.slot.label+"<br><small>"+st.slot.file+"</small>";sl.appendChild(q);c.appendChild(sl);}}
+ if(st.slot.type==="code"){fetch(st.slot.file).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){var pre=E("pre");pre.textContent=t;sl.appendChild(E("div","ph3",st.slot.label));sl.lastChild.style.cssText="border:0;padding:0 0 6px;text-align:left";sl.appendChild(pre);c.appendChild(sl);}).catch(ph);}
+ else{var im=new Image();im.onload=function(){im.alt=st.slot.label;sl.appendChild(im);c.appendChild(sl);};im.onerror=ph;im.src=st.slot.file;}
+}
+g.appendChild(c);});
+box.appendChild(g);z.insertBefore(box,z.firstChild);
+})();
+
+
+(function(){
+function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function nd(n){var d=E("div","dn "+(n.k||"g"));if(n.id)d.setAttribute("data-id",n.id);d.appendChild(E("b",null,n.t));if(n.s){n.s.forEach(function(s){d.appendChild(E("span",null,s));});}return d;}
+function col(c){var w=E("div","dg-c");w.appendChild(E("div","dg-h",c.h));var box=E("div","dg-b");
+c.n.forEach(function(n,i){if(i>0)box.appendChild(E("div","dg-ar","↓"));
+if(n.par){var r=E("div","dg-par");n.par.forEach(function(q){var s=E("div","dg-s");q.forEach(function(m,j){if(j>0)s.appendChild(E("div","dg-ar","↓"));s.appendChild(nd(m));});r.appendChild(s);});box.appendChild(r);}
+else box.appendChild(nd(n));});
+if(c.sc){var bar=E("div","dg-sc");var cap=E("div","dg-cap");cap.setAttribute("aria-live","polite");var tm=[];
+function clear(){tm.forEach(clearTimeout);tm=[];box.classList.remove("run");box.querySelectorAll(".dn").forEach(function(x){x.classList.remove("on","no");});}
+function find(id){return box.querySelector('[data-id="'+id+'"]');}
+c.sc.forEach(function(s){var b=E("button",null,s.l);b.type="button";b.setAttribute("aria-pressed","false");
+b.onclick=function(){clear();bar.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});cap.textContent="";box.classList.add("run");
+function show(id){var el=find(id);if(el)el.classList.add("on");}
+function fin(){(s.no||[]).forEach(function(id){var el=find(id);if(el){el.classList.remove("on");el.classList.add("no");}});cap.textContent=s.cap;}
+var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(rm){s.p.forEach(show);fin();}else{s.p.forEach(function(id,k){tm.push(setTimeout(function(){show(id);},k*400));});tm.push(setTimeout(fin,s.p.length*400));}};
+bar.appendChild(b);});
+w.appendChild(bar);w.appendChild(box);w.appendChild(cap);
+var pr=c.sc.filter(function(s){return s.txt;});if(pr.length){var pd=E("div","dg-prt");pr.forEach(function(s){pd.appendChild(E("div",null,s.l+": "+s.txt));});w.appendChild(pd);}
+}else w.appendChild(box);
+if(c.f)w.appendChild(E("div","dg-f",c.f));return w;}
+function dg(title,cols,foot){var z=E("div");z.appendChild(E("div","vz-h",title));var g=E("div","dg");
+var lg=E("div","dg-lg");var a=E("span",null,"본인 설계·개발");a.className="la";var b=E("span",null,"기존·동료 작업");b.className="lg";lg.appendChild(a);lg.appendChild(b);g.appendChild(lg);
+var row=E("div","dg-row");cols.forEach(function(c){row.appendChild(col(c));});g.appendChild(row);if(foot)g.appendChild(E("div","dg-ft",foot));z.appendChild(g);return z;}
+var D={
+p2:{t:"개편 전 / 후 구조",cols:[
+{h:"개편 전 (2026.05 이전)",n:[
+{t:"리스트 화면 11개 (6개 계열)",s:["화면마다 필터 UI·마크업이 다름"]},
+{t:"컨트롤러 10개에 흩어진 리스트 조회 액션 11개"},
+{t:"서비스 3종",s:["상품 목록 / VIP / 전문관·아울렛"]},
+{t:"2단 캐시",s:["서버 메모리 30초 + Redis 5분"]},
+{t:"페이지별 상품 조회 SP 6종 + 내부 Sub SP 6종",s:["가격·쿠폰·무료배송 필터가 걸리면 무거운 테이블을 전부 조인 → 페이지 상품 수만큼 자름 → 느림·타임아웃"]}]},
+{h:"개편 후",n:[
+{k:"a",t:"목록 컨테이너 + 상품 그리드 + 필터 패널 (Vue, PC·MO)",s:["리스트 화면 11개를 하나의 구성으로"]},
+{par:[[{k:"a",t:"공통 상품 목록 API"}],[{k:"a",t:"가격 범위 API"}]]},
+{k:"a",t:"상품 목록 서비스",s:["조회 조건 23개 규격"]},
+{t:"2단 캐시",s:["서버 메모리 30초 + Redis 5분"]},
+{k:"a",t:"가격 범위 캐시 1시간으로 분리"},
+{k:"a",t:"범위별 4갈래",s:["배송처 / 그룹몰 / 전문관 / 공통"]},
+{k:"a",t:"범위별 공통 상품 조회 SP 4종",s:["① 조건별 대상을 작은 임시 테이블로 미리 추림","② 상품 집계 테이블에서 후보를 좁힘","③ 총건수·가격 범위 집계","④ 현재 페이지 상품 ID만 확정"]},
+{k:"a",t:"상품 정보 후처리 SP",s:["확정된 페이지 상품에만 브랜드·배송처·쿠폰·마진 등을 붙임"]},
+{t:"찜·배지 정보를 붙여 JSON 응답"}]}],
+f:"두 API는 동시에 호출합니다. 총건수 캐시는 동료 작업이고, 필터 옵션(카테고리·브랜드) 목록 조회는 아직 화면별 API입니다."},
+
+p6:{t:"도입 전 / 후 구조 (버튼으로 처리 과정 확인 가능)",cols:[
+{h:"도입 전 (2026.04 이전): 서버 로컬 파일 캐시",n:[
+{id:"b_adm",t:"어드민 저장 / 정기 배치"},
+{id:"b_gen",t:"전시 데이터 생성기"},
+{id:"b_sp",t:"조회 SP → JSON 파일 쓰기",s:["웹 서버 A의 로컬 폴더에만 생성 (서버 B는 쓰기 대상에서 빠져 있음)"]},
+{par:[[{id:"b_A",t:"웹 서버 A",s:["로컬 JSON 파일 읽기 → 응답 ✔"]}],[{id:"b_B",t:"웹 서버 B",s:["읽을 파일이 없음 ✘"]}]]},
+{id:"b_res",t:"결과: 서버 2대 중 1대로만 운영"}],
+sc:[{l:"서버 A로 들어온 요청",p:["b_A"],cap:"로컬 파일을 읽어 응답합니다."},
+{l:"서버 B로 들어온 요청",p:["b_B","b_res"],cap:"읽을 파일이 없습니다. 그래서 서버 2대 중 1대로만 운영했습니다."}]},
+{h:"도입 후: 공유 Redis + 조회 조건 해시 키 + DB 폴백",n:[
+{par:[[{id:"a_A",t:"웹 서버 A"}],[{id:"a_B",t:"웹 서버 B"}]]},
+{id:"a_h",k:"a",t:"캐시 헬퍼",s:["사용 스위치 OFF면 바로 조회 SP 실행"]},
+{id:"a_r",k:"a",t:"공유 Redis 조회",s:["키 = 조회 조건 전체를 이름순 정렬 → SHA256 (VIP 여부 포함)","TTL: 메인 배너 2일, 상품 리스트 5분"]},
+{par:[[{id:"a_hit",k:"a",t:"적중",s:["→ 응답"]}],[{id:"a_miss",k:"a",t:"미스 · 15초 초과 · 오류 (폴백)"},{id:"a_sp",t:"조회 SP 실행"},{id:"a_save",k:"a",t:"SP 원본 행을 Redis에 저장",s:["화면용 변환은 캐시 밖에서, SP가 실패하면 저장하지 않음"]},{id:"a_res",t:"응답"}]]},
+{id:"a_adm",k:"a",t:"어드민 저장 / 정기 배치 → Redis 값 덮어쓰기 (갱신)"}],
+sc:[{l:"① 처음 들어온 조건",p:["a_A","a_h","a_r","a_miss","a_sp","a_save","a_res"],cap:"처음 보는 조건이라 미스입니다. 조회 SP 결과를 Redis에 저장하고 응답합니다.",txt:"웹 서버 → 캐시 헬퍼 → 공유 Redis 조회 → 미스 → 조회 SP 실행 → SP 원본 행을 Redis에 저장 → 응답"},
+{l:"② 같은 조건 다시",p:["a_A","a_h","a_r","a_hit"],cap:"같은 조건이면 같은 키라 적중입니다. 조회 SP를 실행하지 않고 응답합니다."},
+{l:"③ 순서만 다른 같은 조건",p:["a_B","a_h","a_r","a_hit"],cap:"조건 순서만 달라도 정렬 후 같은 키가 되어 적중합니다. (정렬한 조건으로 키를 만들기 때문)"},
+{l:"④ Redis 응답 없음·오류",p:["a_A","a_h","a_r","a_miss","a_sp","a_res"],cap:"Redis가 15초 안에 답하지 않거나 오류가 나면 캐시 미스로 처리해 조회 SP로 응답합니다. 캐시가 멈춰도 화면은 열립니다.",txt:"웹 서버 → 캐시 헬퍼 → 공유 Redis 조회 → 15초 초과·오류는 미스로 처리 → 조회 SP 실행 → 응답 (캐시가 멈춰도 화면은 열림)"},
+{l:"⑤ 캐시 스위치 OFF",p:["a_A","a_h","a_sp","a_res"],cap:"캐시 사용 스위치가 꺼져 있으면 Redis를 건너뛰고 바로 조회 SP를 실행합니다."},
+{l:"⑥ 조회 SP 실패",p:["a_A","a_h","a_r","a_miss","a_sp","a_save"],no:["a_save"],cap:"조회 SP가 실패하면 Redis에 저장하지 않습니다. 다음 요청은 다시 조회합니다."},
+{l:"⑦ 어드민 저장·배치",p:["a_adm","a_r"],cap:"어드민 저장이나 정기 배치가 Redis 값을 덮어써 갱신합니다."}]}],
+f:"동작 순서를 보여 주는 시연이며 측정값이 아닙니다."}
+};
+Object.keys(D).forEach(function(id){var sec=document.getElementById(id);if(!sec)return;var z=sec.querySelector(".viz");if(!z)return;var d=D[id];z.insertBefore(dg(d.t,d.cols,d.f),z.firstChild);});
+
+/* 6번: 키 만들기 체험 */
+(function(){var sec=document.getElementById("p6");if(!sec)return;var z=sec.querySelector(".viz");if(!z)return;
+var BR=["가","나","다"],BN=["A","B"],SO=["신상품","낮은 가격"];
+var S={br:["가","나"],bn:["A"],so:"신상품",vip:false,cord:["브랜드","지점","정렬","VIP 여부"],ord:null};
+function norm(){["브랜드","지점"].forEach(function(n){var has=(n==="브랜드"?S.br:S.bn).length>0,i=S.cord.indexOf(n);if(has&&i<0)S.cord.push(n);if(!has&&i>=0)S.cord.splice(i,1);});}
+function touch(n){if(S.cord.indexOf(n)<0)S.cord.push(n);}
+function drop(n){var i=S.cord.indexOf(n);if(i>=0)S.cord.splice(i,1);}
+function val(n){return n==="브랜드"?S.br:n==="지점"?S.bn:n==="정렬"?[S.so]:[S.vip?"예":"아니오"];}
+function fmt(n,v){return n+"="+v.join(",");}
+function asEntered(){norm();var names=S.ord?S.ord.names:S.cord;return names.map(function(n){var v=val(n);if(S.ord&&S.ord.vals[n])v=S.ord.vals[n].filter(function(x){return v.indexOf(x)>=0;});return fmt(n,v);}).join(" · ");}
+function sortedStr(){norm();var names=S.cord.slice().sort();return names.map(function(n){return fmt(n,val(n).slice().sort());}).join(" · ");}
+function hash(s,cb){if(!(window.crypto&&crypto.subtle)){cb("이 브라우저에서는 계산할 수 없습니다");return;}
+crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){cb(Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2);}).join("").slice(0,16));}).catch(function(){cb("계산 실패");});}
+var wrap=E("div");wrap.appendChild(E("div","vz-h","키 만들기 체험 (조건 선택으로 키 생성 확인 가능)"));
+var kb=E("div","kb");
+var rowsBox=E("div");kb.appendChild(rowsBox);
+var o=E("div","kb-o");var l1=E("div","kb-l"),l2=E("div","kb-l"),l3=E("div","kb-l k");o.appendChild(l1);o.appendChild(l2);o.appendChild(l3);kb.appendChild(o);
+var note=E("div","kb-n");note.setAttribute("aria-live","polite");kb.appendChild(note);
+var prt=E("div","kb-prt");kb.appendChild(prt);
+var last="",lastVip=S.vip;
+var reg=[];function refreshP(){reg.forEach(function(q){q[0].setAttribute("aria-pressed",q[1]()?"true":"false");});}
+function build(){rowsBox.textContent="";reg=[];
+function chip(label,arr,sel,on){var r=E("div","kb-r");r.appendChild(E("label",null,label));arr.forEach(function(x){var b=E("button",null,x);b.type="button";b.setAttribute("aria-pressed",sel(x)?"true":"false");reg.push([b,function(){return sel(x);}]);b.onclick=function(){on(x);refreshP();rf();};r.appendChild(b);});rowsBox.appendChild(r);}
+chip("브랜드",BR,function(x){return S.br.indexOf(x)>=0;},function(x){var i=S.br.indexOf(x);if(i>=0)S.br.splice(i,1);else S.br.push(x);if(S.br.length)touch("브랜드");else drop("브랜드");S.ord=null;});
+chip("지점",BN,function(x){return S.bn.indexOf(x)>=0;},function(x){var i=S.bn.indexOf(x);if(i>=0)S.bn.splice(i,1);else S.bn.push(x);if(S.bn.length)touch("지점");else drop("지점");S.ord=null;});
+chip("정렬",SO,function(x){return S.so===x;},function(x){S.so=x;S.ord=null;});
+chip("VIP 회원",["VIP 회원"],function(){return S.vip;},function(){S.vip=!S.vip;S.ord=null;});
+var r=E("div","kb-r");r.appendChild(E("label",null,"순서"));var sh=E("button",null,"순서 섞기");sh.type="button";sh.onclick=function(){shuffle();};r.appendChild(sh);rowsBox.appendChild(r);}
+function shuf(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
+function shuffle(){norm();var names=S.cord.slice(),vals={};var tries=0,before=asEntered();do{names=shuf(S.cord);vals={};["브랜드","지점"].forEach(function(n){if(S.cord.indexOf(n)>=0)vals[n]=shuf(val(n));});S.ord={names:names,vals:vals};tries++;}while(asEntered()===before&&tries<20);rf(null,true);}
+function rf(x,shuffled){l1.textContent="";l2.textContent="";l3.textContent="";
+var a=asEntered(),b=sortedStr();l1.appendChild(E("small",null,"① 입력 그대로 (누른 순서)"));l1.appendChild(document.createTextNode(a));
+l2.appendChild(E("small",null,"② 정렬 후 (조건 이름순, 목록 값은 오름차순)"));l2.appendChild(document.createTextNode(b));
+l3.appendChild(E("small",null,"③ 키 = SHA256 해시 (앞 16자리)"));var cd=E("code",null,"…");l3.appendChild(cd);
+hash(b,function(h){cd.textContent=h;
+if(shuffled)note.textContent=h===last?"입력 순서는 바뀌었지만 ③ 키는 그대로입니다. 같은 조건이면 같은 캐시를 씁니다.":"";
+else if(S.vip!==lastVip)note.textContent="VIP 여부를 바꾸니 키가 달라졌습니다. 회원 등급에 따라 결과가 다르므로 키에 포함합니다.";
+else note.textContent="";
+last=h;lastVip=S.vip;});
+if(!x&&!shuffled){}
+}
+build();
+/* 인쇄용 정적 예시: 순서만 다른 두 입력 → 같은 해시 */
+(function(){var e1="브랜드=나,가 · 지점=B,A · 정렬=신상품 · VIP 여부=아니오",e2="정렬=신상품 · 지점=A,B · VIP 여부=아니오 · 브랜드=가,나";var sorted="VIP 여부=아니오 · 브랜드=가,나 · 정렬=신상품 · 지점=A,B";
+var d1=E("div",null,"예시 입력 1: "+e1),d2=E("div",null,"예시 입력 2 (순서만 다름): "+e2),d3=E("div",null,"정렬 후: "+sorted),d4=E("div",null,"키 = SHA256 앞 16자리: …");[d1,d2,d3,d4].forEach(function(d){prt.appendChild(d);});hash(sorted,function(h){d4.textContent="두 입력 모두 정렬 후 같은 키 = SHA256 앞 16자리: "+h;});})();
+rf();
+wrap.appendChild(kb);
+var dgn=z.querySelector(".dg");var anchor=dgn?dgn.parentNode:null;if(anchor&&anchor.nextSibling)z.insertBefore(wrap,anchor.nextSibling);else z.appendChild(wrap);
+})();
+})();
+/* Editorial layout: asymmetric project header (.p-head) & scroll-spy rail (.rail-nav) */
+(function(){
+  /* Fallback for <img> tags with src that failed before ph() was defined */
+  document.querySelectorAll(".shots img[src]").forEach(function(img){
+    if(img.complete && img.naturalWidth === 0 && typeof window.ph === "function") window.ph(img);
+  });
+
+  var targets = ["p2","pa","p6","p3","p4","p1","p5","side"];
+  targets.forEach(function(id){
+    var sec = document.getElementById(id);
+    if(!sec) return;
+    var wrap = sec.querySelector(".wrap");
+    if(!wrap) return;
+    var ix = wrap.querySelector(":scope > .idx");
+    var meta = wrap.querySelector(":scope > .meta");
+    var h2 = wrap.querySelector(":scope > h2");
+    var sum = wrap.querySelector(":scope > .sum");
+    if(!h2) return;
+    var head = document.createElement("div");
+    head.className = "p-head";
+    var pmeta = document.createElement("div");
+    pmeta.className = "p-meta";
+    if(ix) pmeta.appendChild(ix);
+    if(meta) pmeta.appendChild(meta);
+    var pmain = document.createElement("div");
+    pmain.className = "p-main";
+    pmain.appendChild(h2);
+    if(sum) pmain.appendChild(sum);
+    head.appendChild(pmeta);
+    head.appendChild(pmain);
+    var phBar = wrap.querySelector(":scope > .ph-bar");
+    if(phBar && phBar.nextSibling) wrap.insertBefore(head, phBar.nextSibling);
+    else wrap.insertBefore(head, wrap.firstChild);
+  });
+
+  /* Build right-side floating section rail for wide screens */
+  var items = [
+    {id:"top", label:"소개"},
+    {id:"p2", label:"1. 조회 성능"},
+    {id:"pa", label:"2. 전시 어드민"},
+    {id:"p6", label:"3. 캐시 설계"},
+    {id:"p3", label:"4. Blux 연동"},
+    {id:"p4", label:"5. 토스 결제"},
+    {id:"p1", label:"6. 기획전 빌더"},
+    {id:"p5", label:"7. AI 생산성"},
+    {id:"side", label:"MdLens"}
+  ];
+  var rail = document.createElement("aside");
+  rail.className = "rail-nav";
+  rail.setAttribute("aria-label", "섹션 바로가기");
+  var railLinks = {};
+  items.forEach(function(it){
+    var el = document.getElementById(it.id);
+    if(!el) return;
+    var a = document.createElement("a");
+    a.href = "#" + it.id;
+    var line = document.createElement("span");
+    line.className = "rail-line";
+    var txt = document.createElement("span");
+    txt.className = "rail-txt";
+    txt.textContent = it.label;
+    a.appendChild(line);
+    a.appendChild(txt);
+    rail.appendChild(a);
+    railLinks[it.id] = a;
+  });
+  document.body.appendChild(rail);
+
+  var topLinks = {};
+  document.querySelectorAll("nav a[href^='#']").forEach(function(a){
+    topLinks[a.getAttribute("href").slice(1)] = a;
+  });
+
+  function setActive(id){
+    Object.keys(railLinks).forEach(function(k){
+      railLinks[k].classList.toggle("on", k === id);
+    });
+    var topId = topLinks[id] ? id : (id === "side" || id === "stack" ? "p5" : "top");
+    Object.keys(topLinks).forEach(function(k){
+      topLinks[k].classList.toggle("on", k === topId);
+    });
+  }
+  setActive("top");
+
+  if("IntersectionObserver" in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          setActive(en.target.id);
+        }
+      });
+    }, {rootMargin: "-28% 0px -60% 0px", threshold: 0});
+    items.forEach(function(it){
+      var el = document.getElementById(it.id);
+      if(el) obs.observe(el);
+    });
+  }
+})();
+
+/* 도식: MVC 경로(2번), Blux 데이터 흐름(3번), 토스 결제 흐름(4번) */
+(function(){
+function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function bx(x,y,w,h,lines,cls){var s='<rect class="sb '+(cls||"")+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="7"/>';var n=lines.length;lines.forEach(function(l,i){var ty=y+h/2+(i-(n-1)/2)*14+4;s+='<text class="'+(i?"t2":"t1")+'" x="'+(x+w/2)+'" y="'+ty+'" text-anchor="middle">'+esc(l)+'</text>';});return s;}
+function ln(x1,y1,x2,y2,a,arrow){return '<path class="'+(a?"la":"ln")+'" d="M'+x1+' '+y1+' L'+x2+' '+y2+'"'+(arrow?' marker-end="url(#'+(a?"mka":"mkg")+')"':'')+'/>';}
+function tx(x,y,t,anchor,cls){return '<text class="'+(cls||"t2")+'" x="'+x+'" y="'+y+'" text-anchor="'+(anchor||"middle")+'">'+esc(t)+'</text>';}
+var DEFS='<defs><marker id="mkg" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="mg" d="M0 0 L8 4 L0 8z"/></marker><marker id="mka" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ma" d="M0 0 L8 4 L0 8z"/></marker></defs>';
+function svg(w,h,inner,label){return '<svg class="sv" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(label)+'">'+DEFS+inner+'</svg>';}
+function wrap(title,panels,note,key,legB){var z=E("div");if(key)z.setAttribute("data-dg",key);z.appendChild(E("div","vz-h",title));var w=E("div","sv-w");panels.forEach(function(p){var d=E("div","sv-p");d.innerHTML=p;w.appendChild(d);});z.appendChild(w);if(note)z.appendChild(E("div","dg-f",note));var lg=E("div","dg-lg");var a=E("span",null,"본인 설계·개발");a.className="la";var b=E("span",null,legB||"기존·동료 작업");b.className="lg";lg.appendChild(a);lg.appendChild(b);z.insertBefore(lg,z.children[1]);return z;}
+
+/* 2번: 컨트롤러 라우팅 비교 */
+function d2(){
+ var before='',after='';
+ before+=tx(10,16,"개편 전 (2026.05 이전)","start","t1 hd");
+ for(var i=0;i<6;i++)before+=bx(10+i*57,30,50,26,["화면"],"");
+ before+=tx(180,72,"리스트 화면 11개 (6개 계열, PC·MO)");
+ var cm=[[0,0],[1,0],[1,1],[2,1],[2,2],[3,2],[3,3],[4,3],[4,4],[5,4],[5,0]];
+ cm.forEach(function(m){before+=ln(35+m[0]*57,56,40+m[1]*68,120,0,0);});
+ var cl=["A","B","C","…","J"];
+ for(var j=0;j<5;j++)before+=bx(10+j*68,120,58,30,["컨트롤러 "+cl[j]],"");
+ before+=tx(180,168,"컨트롤러 10개에 흩어진 조회 액션 11개");
+ var sm=[[0,0],[0,1],[1,1],[1,2],[2,2],[2,3],[3,3],[3,4],[4,4],[4,5],[4,0]];
+ sm.forEach(function(m){before+=ln(39+m[0]*68,150,35+m[1]*57,226,0,0);});
+ for(var k=0;k<6;k++)before+=bx(10+k*57,226,50,26,["SP"],"");
+ before+=tx(180,270,"페이지별 상품 조회 SP 6종 (+ 내부 Sub SP 6종)");
+ before+=tx(180,300,"화면마다 다른 경로 → 같은 로직을 여러 곳에서 수정","middle","t2");
+ after+=tx(10,16,"개편 후","start","t1 hd");
+ for(var i2=0;i2<6;i2++)after+=bx(10+i2*57,30,50,26,["화면"],"a");
+ after+=tx(180,72,"하나의 Vue 컴포넌트 (목록·그리드·필터)");
+ for(var i3=0;i3<6;i3++)after+=ln(35+i3*57,56,180,100,1,0);
+ after+=bx(60,100,240,34,["공통 컨트롤러 1개","한 개의 라우팅"],"a");
+ after+=ln(120,134,105,166,1,1)+ln(240,134,255,166,1,1);
+ after+=bx(30,166,150,30,["상품 목록 API"],"a")+bx(190,166,140,30,["가격 범위 API"],"a");
+ after+=ln(105,196,180,224,1,1)+ln(260,196,180,224,1,1);
+ after+=bx(60,224,240,32,["상품 목록 서비스","조회 조건 23개 규격"],"a");
+ after+=ln(130,256,105,282,1,1)+ln(230,256,255,282,1,1);
+ after+=bx(30,282,150,28,["공통 SP 4종"],"a")+bx(190,282,140,28,["후처리 SP 1종"],"a");
+ after+=tx(180,330,"어느 화면이든 같은 경로 → 한 곳만 고치면 됨");
+ return wrap("ARCHITECTURE · MVC 경로: 흩어진 컨트롤러 → 한 개의 라우팅",[svg(360,312,before,"개편 전 MVC 경로"),svg(360,340,after,"개편 후 MVC 경로")],"컨트롤러·SP 이름은 가림 처리하고 개수만 표시했습니다.","mvc","기존 구조");}
+
+/* 3번: Blux 데이터 흐름 */
+function d3(){
+ var s='';
+ s+=tx(10,16,"쇼핑몰 서버·DB (직접 개발)","start","t1 hd")+tx(350,16,"Blux (외부 CRM)","end","t1 hd");
+ var rows=[
+  ["회원 355만 건","초기 동기화","1회","r"],
+  ["상품·회원 변동분","새벽 배치","매일","r"],
+  ["행동 이벤트","약 29개 연동","실시간","r"],
+  [["푸시 수신","동의값"],["동의 동기화","·푸시 발송"],"동기화","r"],
+  [["쿠폰 발급","웹훅 API"],["CRM 호출"],"헤더 키 인증","l"]];
+ rows.forEach(function(r,i){var y=36+i*58;
+  s+=bx(10,y,122,40,[].concat(r[0]),"a")+bx(228,y,122,40,[].concat(r[1]),"");
+  if(r[3]=="r")s+=ln(134,y+20,226,y+20,1,1);else s+=ln(226,y+20,134,y+20,1,1);
+  s+=tx(180,y+14,r[2]);});
+ s+=tx(180,336,"웹훅 응답 코드 200·409·422·429·503 (상대 시스템 재시도 규약)");
+ return wrap("ARCHITECTURE · Blux 연동 데이터 흐름",[svg(360,352,s,"Blux 연동 데이터 흐름")],"쿠폰 웹훅은 캠페인 적용 전 단계(구축까지)입니다.","blux","외부 솔루션 (Blux)");}
+
+/* 4번: 토스 결제 흐름 */
+function d4(){
+ var s='';
+ s+=bx(70,8,220,30,["고객 (회원·비회원, PC·MO)"],"");
+ s+=ln(180,38,180,56,1,1);
+ s+=bx(20,56,150,32,["토스페이먼츠 인증"],"a")+bx(190,56,150,32,["승인"],"a")+ln(170,72,188,72,1,1);
+ s+=ln(130,88,60,122,1,1)+ln(250,88,180,122,1,1)+ln(290,88,300,122,1,1);
+ s+=bx(10,122,100,34,["주문 완료"],"a")+bx(124,122,112,34,["오류 시","자동 취소"],"a")+bx(250,122,100,34,["요청 시","부분취소"],"a");
+ s+=bx(70,172,220,28,["현금영수증 조회"],"a");
+ s+=tx(180,224,"매일 대사","middle","t1");
+ s+='<path class="ln" d="M20 232 L340 232" stroke-dasharray="4 4"/>';
+ s+=bx(10,244,340,100,[""],"");
+ s+=tx(180,264,"기존 취소·일대사 배치 (동료가 만든 틀, 2023~24)","middle","t1");
+ s+=tx(180,282,"결제사 거래내역 ↔ 자사 거래내역을 매일 대조");
+ s+=bx(30,296,300,36,["토스 처리기 추가"],"a");
+
+ return wrap("ARCHITECTURE · 토스페이먼츠 결제·취소·대사 흐름",[svg(360,380,s,"토스페이먼츠 결제 흐름")],null,"toss");}
+
+window.__SV={bx:bx,ln:ln,tx:tx,svg:svg};
+var T={p2:d2,p3:d3,p4:d4};
+Object.keys(T).forEach(function(id){var sec=document.getElementById(id);if(!sec)return;var z=sec.querySelector(".viz");if(!z)return;z.insertBefore(T[id](),z.firstChild);});
+})();
+
+
+/* 7번: 디자인 검수 반영 스킬 도식 + 실제 판정 결과표 */
+(function(){
+function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+var S=window.__SV;if(!S)return;var sec=document.getElementById("p5");if(!sec)return;
+var s="";
+s+=S.bx(10,6,340,42,["디자인팀 검수 요청","크롬 확장으로 화면 요소를 골라 수정값·코멘트를 남김"],"");
+s+=S.ln(180,48,180,72,0,1)+S.tx(250,64,"검수 작업 번호","start");
+s+=S.bx(10,72,340,48,["① 조회","요청 목록(요소·스타일 값·코멘트)을 가져와","PC/MO와 수정 전 기준 서버를 판별"],"a");
+s+=S.ln(180,120,180,140,1,1);
+s+=S.tx(10,152,"② 분류","start","t1");
+s+=S.bx(10,160,108,50,["명확","→ 계획으로"],"a")+S.bx(126,160,108,50,["애매","→ 한 번에 하나씩 질문","(빨간 테두리 캡처 첨부)"],"d")+S.bx(242,160,108,50,["다른 화면에도 영향","→ 경고·질문"],"d");
+s+=S.ln(64,210,64,240,1,0)+S.ln(180,210,180,240,0,0)+S.ln(296,210,296,240,0,0);
+s+=S.bx(10,240,340,46,["③ 계획","수정 전 화면을 실제로 재서 '현재값 → 요청값'","계획 표를 만들고 사람이 승인"],"d");
+s+=S.ln(180,286,180,310,1,1);
+s+='<rect class="sb a" x="10" y="310" width="340" height="150" rx="9" fill="none"/>';
+s+=S.tx(22,328,"④ 회차 루프 (상한 없음)","start","t1");
+s+=S.bx(30,338,300,40,["AI가 스타일 파일만 수정 → 컴파일","→ 로컬 화면 실측"],"a");
+s+=S.ln(180,378,180,392,1,1);
+s+=S.bx(30,392,300,48,["판정 스크립트","요청값과 같고 + 수정 전과 달라졌을 때만 통과"],"a");
+s+='<path class="la" d="M30 416 L18 416 L18 358 L28 358" marker-end="url(#mka)"/>';
+s+=S.tx(24,452,"실패: 원인을 실측값으로 짚어 다음 회차에 넘김","start");
+s+=S.ln(180,460,180,480,1,1)+S.tx(196,474,"전부 통과","start");
+s+=S.bx(10,480,340,36,["⑤ 최종 보고","회차별 결과표 · 바뀐 파일 · 스크린샷"],"a");
+var lg=E("div","dg-lg");var a=E("span",null,"본인 제작(스킬)");a.className="la";var b=E("span",null,"기존·동료(크롬 확장은 개발팀장 제작)");b.className="lg";var d=E("span",null,"사람 확인(점선)");d.className="dd";lg.appendChild(a);lg.appendChild(b);lg.appendChild(d);
+var z=E("div");z.setAttribute("data-dg","rv");z.appendChild(E("div","vz-h","ARCHITECTURE · 요청을 받아 고치고, 실제로 재서 통과할 때까지"));z.appendChild(lg);
+var w=E("div","sv-w");var p=E("div","sv-p");p.innerHTML=S.svg(360,526,s,"디자인 검수 반영 스킬 흐름");w.appendChild(p);
+var side=E("div","sv-p rv-side");var ul=E("ul");["통과 여부는 AI가 스스로 선언하지 않고, 판정 스크립트의 실측 비교로만 정함","디자인팀 시스템에는 아무것도 쓰지 않음(요청 조회만)"].forEach(function(x){ul.appendChild(E("li",null,x));});side.appendChild(ul);w.appendChild(side);z.appendChild(w);
+var f=E("figure","rv-t");var cap=E("figcaption",null,"실제 검수 1건의 판정 결과 일부 (장바구니 PC 비회원, 요청 14개 · 검사 18개 · 18/18 통과, 개발 환경)");
+var tb=document.createElement("table");tb.className="todo-t";
+tb.innerHTML="<thead><tr><th>항목</th><th>검사</th><th>수정 전</th><th>요청값</th><th>반영 후</th><th>판정</th></tr></thead><tbody>"+[["원가 취소선","font-weight","500","400","400"],["단위가격","font-size","13px","14px","14px"],["로그인 안내 띠","padding-right","30px","18px","18px"],["로그인 안내 띠","border-radius","4px","6px","6px"],["로그인 띠 강조 문구","color","rgb(143,130,255)","#101010","rgb(16,16,16)"]].map(function(r){return "<tr><td>"+r[0]+"</td><td class=\"k\">"+r[1]+"</td><td>"+r[2]+"</td><td>"+r[3]+"</td><td>"+r[4]+"</td><td>통과</td></tr>";}).join("")+"</tbody>";
+var tw=E("div","tw");tw.style.display="block";tw.appendChild(tb);f.appendChild(tw);f.appendChild(cap);z.appendChild(f);
+var viz=sec.querySelector(".viz");if(!viz){viz=E("div","viz");sec.querySelector(".wrap").appendChild(viz);}viz.insertBefore(z,viz.firstChild);
+})();
+
+/* STORY: 문제 → 해결 1 → 문제 재제기 → 해결 2 → 결과 */
+(function(){
+var PREVIEW=true; /* false로 바꾸면 없는 이미지 자리는 숨김 */
+function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function img(o){var f=E("figure","stf");var w=E("div","stw");f.appendChild(w);
+ if(o.tag)f.insertBefore(E("span","stt"+(o.tag==="AFTER"?" aft":""),o.tag),w);
+ var im=new Image();im.alt=o.cap||"";im.onload=function(){w.appendChild(im);};
+ im.onerror=function(){if(PREVIEW){var p=E("div","stph");p.appendChild(E("b",null,"IMAGE · "+(o.cap||"")));p.appendChild(E("small",null,o.src));w.appendChild(p);}else f.hidden=true;};
+ im.src=o.src;if(o.cap)f.appendChild(E("figcaption",null,o.cap));return f;}
+function code(o){var f=E("figure","stf code");if(o.tag)f.appendChild(E("span","stt stt-c"+(o.tag==="AFTER"?" aft":""),o.tag));var pre=E("pre");f.appendChild(pre);
+ fetch(o.src).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){pre.textContent=t.trim();}).catch(function(){if(PREVIEW){pre.textContent="CODE · "+o.cap+"\n"+o.src;}else f.hidden=true;});
+ if(o.cap)f.appendChild(E("figcaption",null,o.cap));return f;}
+function wf(n){var S=window.__SV;var rows=[
+ {l:"기존 · 건당 약 4시간",b:["디자인팀 HTML","개발자가 조립","(상품 템플릿·주력 상품 조회)","전시 어드민 업로드"],a:0,back:"수정 요청마다 파일 왕복"},
+ {l:"토큰 + 스킬 · 건당 약 30분",b:["HTML에 토큰 입력","스킬 자동 조립","전시 어드민 업로드"],a:1,back:"남은 문제: CSS 보정·오기입·왕복"},
+ {l:"빌더 · 개발팀 개입 월 3건",b:["어드민에서 직접 조립","실시간 미리보기","완성 전 점검","내려받기·저장"],a:1,back:""}][n];
+ var s=S.tx(10,16,rows.l,"start","t1 hd");var k=rows.b.length;
+ if(n==0){s+=S.bx(10,30,100,44,["디자인팀","HTML"],"")+S.bx(130,30,100,44,["개발자 조립","(템플릿·상품 조회)"],"")+S.bx(250,30,100,44,["전시 어드민","업로드"],"")+S.ln(110,52,128,52,0,1)+S.ln(230,52,248,52,0,1);}
+ else if(n==1){s+=S.bx(10,30,100,44,["HTML에","토큰 입력"],"a")+S.bx(130,30,100,44,["스킬이","자동 조립"],"a")+S.bx(250,30,100,44,["전시 어드민","업로드"],"")+S.ln(110,52,128,52,1,1)+S.ln(230,52,248,52,1,1);}
+ else{s+=S.bx(10,30,78,44,["어드민에서","직접 조립"],"a")+S.bx(98,30,78,44,["실시간","미리보기"],"a")+S.bx(186,30,78,44,["완성 전","점검"],"a")+S.bx(274,30,76,44,["내려받기","·저장"],"a")+S.ln(88,52,96,52,1,1)+S.ln(176,52,184,52,1,1)+S.ln(264,52,272,52,1,1);}
+ if(rows.back)s+=S.tx(180,96,rows.back);
+ var d=E("div","stf wfw");d.innerHTML=S.svg(360,106,s,rows.l);return d;}
+function adopt(sel,sec){var el=sec.querySelector(sel);if(el&&el.parentNode)el.parentNode.removeChild(el);return el;}
+function dgBy(sec,key){var z=sec.querySelectorAll(".viz > div");var r=null;z.forEach(function(d){if(key==="mvc"&&d.getAttribute("data-dg")==="mvc")r=d;if(key==="blux"&&d.getAttribute("data-dg")==="blux")r=d;if(key==="toss"&&d.getAttribute("data-dg")==="toss")r=d;if(key==="rv"&&d.getAttribute("data-dg")==="rv")r=d;var h=d.querySelector(".vz-h");var tt=h?h.textContent:"";if(key==="p2struct"&&/개편 전 \/ 후 구조/.test(tt)&&!d.getAttribute("data-dg"))r=d;if(key==="p6dg"&&/도입 전 \/ 후/.test(tt)&&!d.getAttribute("data-dg"))r=d;if(key==="kb"&&/키 만들기/.test(tt))r=d;});if(r&&r.parentNode)r.parentNode.removeChild(r);return r;}
+function vis(v,sec){var o=E("div","st-v");
+ (v||[]).forEach(function(x){
+  if(x.h){o.appendChild(E("div","stsub",x.h));}
+  else if(x.fig){var g=E("div","stg c"+x.fig.length+(x.wide?" w1":""));x.fig.forEach(function(f){g.appendChild(img(f));});o.appendChild(g);}
+  else if(x.code)o.appendChild(code(x.code));
+  else if(x.wf!=null)o.appendChild(wf(x.wf));
+  else if(x.dg){var d=dgBy(sec,x.dg);if(d){d.classList.add("stf","adopt");o.appendChild(d);}}
+  else if(x.sel){var e=adopt(x.sel,sec);if(e){e.classList.add("stf","adopt");o.appendChild(e);}}
+ });return o;}
+function build(id,steps){var sec=document.getElementById(id);if(!sec)return;var wrap=sec.querySelector(".wrap");var st=E("div","story");
+ steps.forEach(function(s){if(s.case){var ch=E("div","st-case");ch.appendChild(E("span","st-chip",s.k));ch.appendChild(E("span","st-ct",s.t));st.appendChild(ch);return;}var d=E("div","st st-"+s.c);var h=E("div","st-h");h.appendChild(E("span","st-k",s.k));h.appendChild(E("span","st-t",s.t));if(s.d)h.appendChild(E("span","st-d",s.d));d.appendChild(h);
+  var b=E("div","st-b");var ul=E("ul");s.p.forEach(function(p){ul.appendChild(E("li",null,p));});b.appendChild(ul);
+  var v=vis(s.v,sec);if(v.children.length)b.appendChild(v);d.appendChild(b);st.appendChild(d);});
+ Array.prototype.slice.call(wrap.children).forEach(function(c){var keep=c.tagName==="H2"||/(^|\s)(idx|ph-bar|p-head|meta|sum|tech|nums)(\s|$)/.test(c.className);if(!keep)c.setAttribute("data-old","1");});
+ wrap.appendChild(st);sec.classList.add("sty");}
+var D={
+p1:[
+ {c:"p",k:"문제",t:"개발자가 조립하던 기획전",p:["쇼핑몰 기획전(웹디자인팀이 디자인하고 상품·쿠폰·타이머를 붙여 기간 한정으로 여는 행사 페이지)은 디자인팀이 기획서를 받아 이미지와 HTML을 만들면, 개발자가 상품 템플릿에 주력 상품 조회를 넣어 구좌(배너·상품을 넣는 노출 영역)를 채운 뒤 전시 어드민(쇼핑몰 전시 노출 등을 설정하는 백오피스)에 올리는 구조였음","2026년 5월부터 제작을 전담했는데 월 최대 15건, 1건에 약 4시간이 걸렸음"],v:[{wf:0}]},
+ {c:"s",k:"작업 1",d:"7월",t:"토큰 입력 + 조립 스킬",p:["템플릿이 정해져 같은 조립을 반복하는 일이라 Claude Code 스킬에 맞다고 판단","디자인팀이 HTML에 이미지 URL과 주력 상품 번호를 토큰으로 넣으면, 스킬이 템플릿 규격대로 스타일과 스크립트까지 자동 조립. 건당 약 4시간 → 30분"],v:[{wf:1},{code:{src:"img/token_sample.txt",cap:"토큰 입력 예시 (이미지 주소·번호는 예시값)"}}]},
+ {c:"p2",k:"문제 재제기",t:"그래도 남은 파일 왕복",p:["스킬로 30분까지 줄였지만 CSS 보정, 디자이너의 템플릿 오기입, 수정할 때마다 파일을 주고받는 일이 남음","개발자가 조립하는 한 이 왕복은 없어지지 않는다고 보고, 디자이너가 직접 조립하는 빌더를 지시 없이 기획 (약 1개월)"]},
+ {c:"s",k:"작업 2",d:"8~11월",t:"디자이너가 직접 조립하는 빌더",p:["템플릿 선택·실시간 미리보기·완성 전 점검으로 디자이너가 개발자 없이 끝낼 수 있는 범위를 정함","AI 조립 프로토타입을 먼저 시험했지만 응답 속도가 실무에 맞지 않아, AI 없이 브라우저에서 규칙대로 조립하는 엔진(Vue 컴포넌트 26개)으로 재설계","완성 전 점검(필수 항목·이미지 경로·타이머 기간·섹션 중복)에 실패하면 내려받기 차단","9월 중순 웹디자인팀 시연(지적 5건 반영) → 10월 초 운영 반영. 요청·검수 두 차례 반영, 저장·불러오기·복사 추가, 11월 개발·웹디자인·서비스기획·편성 4개 부서로 권한 확대"],v:[{wf:2},{fig:[{src:"img/p1_builder_editor.png",cap:"빌더 편집 화면 (테스트 기획전, 이미지 경로 가림)"},{src:"img/p1_builder_check.png",cap:"완성 전 점검 화면 (테스트 기획전)"}]},{fig:[{src:"img/p1_template_select.png",cap:"템플릿 선택 화면 (구좌 카드 17종·필터)"}]}]},
+ {c:"r",k:"결과",t:"개발팀 개입 월 15건 → 3건",p:["개발팀 개입 월 최대 15건 → 3건 수준, 빌더만으로 되는 중소 기획전은 개발 시간 0","디자인팀과 HTML 파일을 주고받던 절차가 없어졌고, 실시간 미리보기와 완성 전 점검으로 템플릿 오기입을 막음","템플릿을 벗어나는 대형 기획전만 빌더로 만든 뒤 개발팀이 보정"],v:[{sel:".chart"}]}],
+pa:[
+ {c:"p",k:"문제",t:"행사마다 개발자가 고치던 설정",p:["카드사 즉시할인(PG사 나이스페이)은 매달 개발자가 결제 페이지 코드에 기간·안내 문구를 하드코딩해 배포","기획전 행사 쿠폰은 행사마다 SP(저장 프로시저)에 하드코딩","상품 배지는 상품상세에만 고정 슬롯 4개로 이미지를 붙일 수 있었고, 대상 상품을 등록하는 화면이 없었음"]},
+ {c:"s",k:"작업 1",t:"설정 화면으로 옮기기",p:["결제 혜택(카드 프로모션): 전시 어드민 설정 메뉴로 옮겨 기획팀이 직접 등록하고 PC·MO 주문서에 동적으로 노출, 코드 수정·배포를 제거","기획전 쿠폰 관리 통합: 2차·장바구니·선착순 쿠폰을 한 화면에서 설정·복사하는 통합 페이지. 설계 단계부터 동시 수정 충돌 방지, 원본 교체, 설정 가이드, 사용자 실수를 막는 입력 검증을 포함","랜덤 쿠폰: 2026-12 첫째 주 개발","상품 배지: 신규 배지 관리 메뉴(이미지·텍스트 배지, 리스트·상세 노출, 검색 팝업·엑셀 대량 등록). 설정 즉시 Redis 노출 캐시를 갱신하고 노출 종료 3개월 경과 배지는 자동 삭제 배치"],v:[{h:"기획전 쿠폰 · v1 → v2"},{wide:1,fig:[{src:"img/p2_coupon_before.png",cap:"기존 쿠폰 관리 v1: 한 번 등록에 쿠폰 타입 1개만(중복쿠폰(2차) 또는 장바구니), 쿠폰 번호는 직접 입력, 선착순 칸 없음 (개발 환경 화면)",tag:"BEFORE"},{src:"img/p2_coupon_unified.png",cap:"쿠폰 관리 v2: 2차·장바구니·선착순을 탭 한 화면에서 (개발 환경 화면, 테스트 기획전)",tag:"AFTER"}]},{h:"결제 혜택 · 하드코딩 코드 → 설정 화면"},{code:{src:"img/p2_benefit_before.txt",cap:"기존: 카드사 즉시할인을 결제 페이지 코드에 직접 작성 (일반 이름으로 정리)",tag:"BEFORE"}},{wide:1,fig:[{src:"img/p2_benefit_admin.png",cap:"결제 프로모션 수정 화면: 카드사·진행 기간·금액대별 할인 조건·적용 대상·기획전 연결·혜택 문구를 기획팀이 직접 입력 (개발 환경 화면, 테스트 프로모션)",tag:"AFTER"}]},{h:"상품 배지 · 전시 설정 → 쇼핑몰 화면"},{wide:1,fig:[{src:"img/p2_badge_admin.png",cap:"전시 어드민 배지 관리: 적용 대상 등록(대상추가·파일 업로드·양식 다운로드, 현재 3건/최대 1,000건). 개발 환경 최종 점검 캡처",tag:"설정"},{src:"img/p2_badge_shop.png",cap:"상품 리스트 썸네일 좌상단의 이미지 배지·텍스트 배지. 개발 환경 최종 점검 캡처이며 운영 화면이 아님 ('실적배지'는 테스트 문구)",tag:"노출"}]}]},
+ {c:"r",k:"결과",t:"개발 요청 없이 기획팀이 설정",p:["기획팀이 카드사 즉시할인 프로모션을 개발 요청 없이 직접 설정","기획전 쿠폰 설정을 한 화면에서 하고 복사","상품 배지를 엑셀로 대량 등록하고, 리스트·상세에 노출"]}],
+p2:[
+ {c:"p",k:"문제",t:"화면마다 다른 리스트, 2분이 넘는 조회",p:["패션플러스 서브페이지 6개 계열(PC·MO 각 화면 11개) 하단의 상품 리스트가 화면마다 필터 옵션·UI가 달랐고, 비슷한 상품 조회 SP 6종(+내부 Sub SP 6종) 중 하나를 호출해서 같은 로직을 고치려면 여러 곳을 손으로 수정해야 했음","1페이지는 3~4초였지만 2페이지부터 10초~2분 이상 걸려 타임아웃 화면이 떴음"],v:[{fig:[{src:"img/p3_before_category_pc.png",cap:"카테고리: 필터가 위쪽 박스",tag:"BEFORE"},{src:"img/p3_before_search_pc.png",cap:"검색: 필터가 왼쪽 세로 목록",tag:"BEFORE"}]}]},
+ {c:"s",k:"작업 1",t:"구조 통합: 하나의 컴포넌트, 공통 API",p:["목록 컨테이너·상품 그리드·필터 패널을 Vue 컴포넌트로 만들어 어느 페이지든 같은 리스트를 최소 작업으로 붙이게 함","컨트롤러 10개에 흩어진 리스트 조회 액션 11개(PC·MO 각각)를 공통 컨트롤러 1개의 상품 목록 API·가격 범위 API로 통합하고, 조회 조건 23개를 규격화"],v:[{dg:"mvc"},{fig:[{src:"img/p3_after_category_pc.png",cap:"카테고리 (운영 공개 화면)",tag:"AFTER"},{src:"img/p3_after_search_pc.png",cap:"검색 (운영 공개 화면)",tag:"AFTER"}]},{fig:[{src:"img/p3_after_hago_pc.png",cap:"하고관 목록: 같은 컴포넌트에 상품유형 칩 추가",tag:"AFTER"}]}]},
+ {c:"p2",k:"문제 재제기",t:"구조는 통일됐지만, 필터가 걸리면 여전히 느림",p:["가격·쿠폰·무료배송 필터가 걸리면 기존 쿼리가 무거운 테이블을 전부 조인한 뒤 페이지 상품 수만큼 잘라 냈음","8월 개발 환경 측정(실행계획): 전체 건수 조회(21.8초)와 최소/최대 가격 조회(16.5초)가 전체 조회 시간의 79%"]},
+ {c:"s",k:"작업 2",t:"쿼리 순서를 바꿔 SP 재설계",p:["필터에 필요한 최소 조인으로 상품을 먼저 추린 뒤, 확정된 현재 페이지 상품에만 후처리 SP로 상품명·브랜드·쿠폰 적용가 등 화면 표시 정보를 붙임","이미 있던 상품 집계 테이블을 필터 경로에서도 쓰도록 넓히고, 300만 행 이상 테이블은 조인 전에 행 수를 줄여 논리 읽기를 낮춤. 인덱스는 꼭 필요한 것만 추가","SP 6종(+Sub 6종) → 범위별 공통 SP 4종 + 후처리 SP 1종","11월에는 하고관(디자이너 브랜드관)도 같은 컴포넌트를 쓰도록 공통 SP 4종에 디자이너스 필터를 추가하며 조건별 경로를 나누고, 678개 조건 조합에서 초안과 결과가 같은지 검증 (개발 환경, 예열 후 13.4초 → 1.6초, 22.5초 → 1.2초)"],v:[{dg:"p2struct"}]},
+ {c:"r",k:"결과",t:"최대 2분 이상 → 2~15초",p:["2페이지 이후 조회 시간 최대 2분 이상 → 2~15초 (필터에 따라 다름)","필터 조건별 첫 조회 0.06~14.6초 (운영 실측, 2026-11-29)"],v:[{sel:".chart"}]}],
+p3:[
+ {c:"p",k:"문제",t:"CRM 강화를 위한 Blux 도입",p:["회사가 계약 비용 절감과 앱 활성화(CRM 강화)를 위해 기존 Amplitude를 걷어내고 Blux 솔루션 도입을 결정, 마케팅 툴 연동을 전담"]},
+ {c:"s",k:"작업 1",d:"2025.12~",t:"데이터 연동",p:["유저 속성 항목(성별·연령·보유 쿠폰·구매 이력·좋아요·장바구니 등)과 행동 이벤트 약 29개를 Blux 기준으로 연동","회원 355만 건 초기 동기화, 매일 새벽 상품·회원 변동분 대량 배치 연동"],v:[{dg:"blux"}]},
+ {c:"s",k:"작업 2",d:"2026.06",t:"Blux 데이터 활용: 앱 알림함",p:["Blux가 앱 알림함을 채울 수 있도록 유저별 앱푸시 이력(최근 14일, 최대 50건)을 조회하는 함수를 제공해 모바일 마이페이지 알림함을 구현","앱 웹뷰에서는 Blux 조회가 되지 않아 읽기 전용 클라이언트를 따로 만들어 우회"]},
+ {c:"s",k:"작업 3",t:"Blux 웹훅을 통한 쿠폰 발행",p:["외부에 공개하는 API를 처음 구축하는 건이라 인증과 트래픽 관리에 신경 씀","헤더 키 인증, 서버당 동시 처리 제한, 상대 시스템 재시도 규약에 맞춘 응답 코드(200·409·422·429·503)를 갖춘 엔드포인트 2개와 전용 발급 SP로 장바구니 쿠폰 발급","타깃 푸시와 쿠폰 발급을 한 번에 실행할 수 있도록 연동 (캠페인 적용 전 단계)"]},
+ {c:"s",k:"작업 4",d:"2026.11",t:"기획전 이벤트로 활용",p:["2026-11 블랙프라이데이 기획전의 '선착순 쿠폰 알림 신청' 토글(앱 전용)로 앱푸시 수신 동의를 받고 Blux 동의값에 동기화"],v:[{fig:[{src:"img/p4_bf_push_optin_pc.png",cap:"블랙프라이데이 기획전의 선착순 쿠폰 알림 신청 토글 (운영 공개 화면)"}]}]},
+ {c:"r",k:"결과",t:"조건별 타깃 푸시 기반과 추가 기능",p:["회원 355만 건 동기화, 매일 새벽 배치, 행동 이벤트 약 29개 연동으로 조건별 타깃 푸시 기반 마련","요청에 맞춰 푸시 동의 수집 이벤트(2026.11)와 장바구니 쿠폰 발급을 위한 웹훅용 API(구축까지)를 추가"]}],
+p4:[
+ {c:"p",k:"문제",t:"나이스페이 중심의 결제수단",p:["결제수단이 나이스페이 중심이었고, 수수료가 낮고 선할인 등 프로모션 지원 폭이 넓은 토스페이먼츠 퀵계좌이체를 추가하기로 함"]},
+ {c:"s",k:"작업 1",t:"결제 인증·승인 개발",p:["인증·승인을 회원·비회원, PC·MO 전 경로에 개발 (SP 7개), 현금영수증 조회","오픈 전 테스터 계정에만 노출해 검증한 뒤 2025-08-13 전 고객 공개"],v:[{dg:"toss"},{fig:[{src:"img/p5_toss_pay.png",cap:"토스 퀵계좌이체 결제수단 화면 (주문서)"}]}]},
+ {c:"s",k:"작업 2",t:"취소와 대사까지 연결",p:["승인 오류 시 자동 취소, 요청 시 부분취소","기존 취소·일대사(결제사와 자사 거래 내역을 매일 대조) 배치(2023~24년 동료가 만든 틀)에 토스 처리기를 추가","오픈 전에는 테스터 계정에만 노출해 검증"]},
+ {c:"r",k:"결과",t:"인증·승인·취소·대사 연동 오픈",p:["인증·승인·자동취소·부분취소를 단독으로 개발해 오픈","기존 취소·일대사 배치 구조를 그대로 두고 토스 거래를 연결"]}],
+p6:[
+ {c:"p",k:"문제",t:"서버 1대로만 운영",p:["서버 간 캐시 파일 복사가 되지 않아 2대 중 1대로만 운영하던 서비스였고, 모다아울렛 메인 응답이 2.0초 걸렸음(DB 조회)"]},
+ {c:"s",k:"작업 1",t:"Redis 공유 캐시와 조회 조건 해시 키",p:["캐시를 파일이 아닌 Redis로 옮기면 2대가 같은 캐시를 공유할 수 있음","조회 조건 이름을 정렬하고 브랜드·지점 목록 값도 오름차순으로 맞춘 뒤 SHA256 해시. 같은 조건이면 순서가 달라도 같은 키","캐시에는 SP가 돌려준 원본 행을 그대로 두고 화면용 변환은 캐시 밖에서 처리"]},
+ {c:"p2",k:"문제 재제기",t:"캐시가 멈추면 화면도 멈춤",p:["캐시가 멈춰도 서비스는 계속되어야 함"]},
+ {c:"s",k:"작업 2",t:"4단계 장애 대비",p:["① 사용 스위치: 설정값으로 Redis 사용 여부를 전체 on/off","② 응답 제한: Redis 응답 15초 제한, 넘으면 캐시 미스로 처리","③ DB 폴백: 미스·오류가 나면 DB를 직접 조회해 화면 구성","④ 실패 결과 미저장: SP가 실패한 결과는 캐시에 저장하지 않음"],v:[{dg:"p6dg"}]},
+ {c:"r",k:"결과",t:"서버 2대 운영, 메인 응답 2.0초 → 0.5초",p:["서버 2대 운영, 메인 응답 2.0초 → 0.5초","상품 리스트 4종, 18개 조건에서 캐시 전후 응답이 같음을 확인"],v:[{sel:".chart"}]}],
+p5:[
+ {case:1,k:"사례 1",t:"디자인 검수 반영 스킬"},
+ {c:"p",k:"문제",t:"4~5일 걸리는 검수 반영",p:["디자인 검수 수정 요청이 텍스트 파일이나 캡처에 표시한 형태로 와서 양쪽 모두 피로했고, 의도와 다른 수정이 생겨 반영에 4~5일이 걸렸음"]},
+ {c:"s",k:"작업",t:"요청 조회부터 실측 통과까지 자동화",p:["개발팀장이 만든 크롬 확장으로 디자인팀이 페이지 요소를 골라 수정 규격을 직접 남기게 되면서 요청이 명확해졌고, 반영은 자동화할 수 있다고 판단","검수 작업 번호를 받으면 요청을 읽어 PC·MO 스타일에 반영 → 개발서버 배포 → 수정 전 화면과 실측 대조 → 틀어진 곳이 없어질 때까지 재수정. 수정이 맞는지는 눈이 아니라 실제 화면을 재서 확인"],v:[{dg:"rv"}]},
+ {c:"r",k:"결과",t:"4~5일 → 하루",p:["프로젝트 이후 웹 프론트 디자인 검수를 Claude Code 스킬로 단축 (4~5일 → 하루)"]},
+ {case:2,k:"사례 2",t:"기획서 변환 플러그인"},
+ {c:"p",k:"문제",t:"개발에 바로 쓸 수 없는 기획서",p:["PPT 기획서는 개발에 바로 쓸 만큼 요구사항이 명확하지 않아, 개발 전에 다시 정리해야 했음"],v:[{wide:1,fig:[{src:"img/p7_plan_ppt_before.png",cap:"기획팀 원본 기획서(27장) 중 한 장. 화면별 조건이 여러 장에 나뉘어 있어 개발 전에 코드·DB와 대조해 다시 정리해야 했음",tag:"BEFORE"}]}]},
+ {c:"s",k:"작업",t:"서로 다른 모델의 교차 분석 → 개발 명세",p:["분석을 모델 하나에 맡기면 틀린 해석이 그대로 남아서, 서로 다른 모델의 분석 에이전트들이 기획서를 따로 분석해 교차 → 사용자 인터뷰로 결정 사항 확정 → AS-IS/TO-BE 화면 예시·결정 사항·작업 단위가 담긴 개발 명세로 변환","이 결과 화면은 2번 전시 어드민의 상품 배지 기능을 만들기 전에 기획서를 개발 플랜으로 바꾼 것(개발 전 설계)"],v:[{wide:1,fig:[{src:"img/plan_process.png",cap:"상품 배지 기획서(PPT·노션·피그마 4건)를 개발 플랜으로 변환한 결과(8차 수정본). 원문 → AI 2개 독립 분석 → 상호 반박 → 현황 결론 → 사용자 질문으로 결정 → 인계 전 점검"}]},{wide:1,fig:[{src:"img/plan_facts.png",cap:"AI끼리 서로 확인한 결과: 사실 확인 5 · 반박받고 다시 재서 고쳐짐 4(취소선) · 선택이라 사용자 결정 3. 코드 위치는 흐림 처리"}]},{wide:1,fig:[{src:"img/plan_decisions.png",cap:"사용자가 확정한 결정 카드 5개 (선택지·고른 안·이유·적용 작업). 내부 이름은 일반 이름으로 바꿈"}]}]},
+ {c:"r",k:"결과",t:"개발 전에 틀린 해석 4건을 고치고 로직 흐름 확정",p:["상품 배지 기획서(PPT·노션·피그마 4건)를 개발 플랜(8차 수정본)으로 변환하며, AI 간 상호 반박으로 틀린 해석 4건을 개발 전에 고침","사용자 인터뷰로 DB↔프레임워크, 백엔드↔프론트 로직 흐름을 확정하고 이 플랜을 2번 전시 어드민 배지 기능의 개발 전 설계로 사용"]},
+ {case:3,k:"사례 3",t:"개발 하네스 구축"},
+ {c:"s",k:"작업",t:"개인 하네스를 만들어 쓰다가 점차 확장",p:[".cs 파일을 만들 때 BOM 인코딩을 붙이고 새 파일을 csproj에 등록하는 훅","사내 SP 서식을 따라 쿼리를 쓰는 SQL 서브 에이전트: 서식 준수 스킬을 매번 사용","기획서 변환 플러그인: 플러그인 저장소를 따로 만들어 내부 직원만 사용. 요구사항 분석 → 사용자 인터뷰(grill-me 스킬) → 개발 명세 확정(karpathy guideline)"]},
+ {case:4,k:"사례 4",t:"그 밖의 반복 업무 자동화"},
+ {c:"s",k:"작업",t:"자주 하는 업무를 스킬·스크립트로",p:["일일·주간 업무보고 초안 자동 생성: git 커밋과 AI 작업 기록을 모아 회사 양식 초안을 만듦 (2026-08부터)","정산 차액 추적 스킬: 정산팀이 요청하는 나이스페이 일마감 차액 확인 건에서 PG 거래내역 엑셀과 어드민 일별 정산 조회 결과를 대조해 주문번호별 원인표를 만드는 조회 전용 스킬 (2026년 8월분·9월분에 사용)","운영 반영 후 사내 공지 스킬","사내 AI 활용 설문(32명) 후 활용이 어려운 직원을 인터뷰해 접근성 개선을 시작"]},
+ {c:"r",k:"결과",t:"검수 반영 4~5일 → 하루",p:["프로젝트 이후 웹 프론트 디자인 검수를 Claude Code 스킬로 단축 (4~5일 → 하루)","커밋·AI 작업 기록 기반 업무보고 초안 자동 생성 (2026-08부터 일일 78일치·주간 15주치)"],v:[{sel:".chart"}]}]
+};
+Object.keys(D).forEach(function(id){build(id,D[id]);});
+})();
+
+/* 라이트박스: 이미지·도식을 클릭하면 중앙 모달로 크게 */
+(function(){
+var cur=null,list=[],idx=0;
+function items(from){var st=from.closest(".story");return Array.prototype.slice.call(st.querySelectorAll(".stf img,.stf .sv"));}
+function show(){close(true);var it=list[idx];var o=document.createElement("div");o.className="lbx";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
+ var c=document.createElement("div");c.className="lbx-c";
+ var cap="";var f=it.closest("figure");if(f){var fc=f.querySelector("figcaption");if(fc)cap=fc.textContent;}
+ if(it.tagName==="IMG"){var im=new Image();im.src=it.currentSrc||it.src;im.alt=it.alt;c.appendChild(im);}
+ else{var s=document.createElement("div");s.className="lbx-s";s.innerHTML=it.outerHTML;c.appendChild(s);}
+ if(cap){var d=document.createElement("div");d.className="lbx-cap";d.textContent=cap;c.appendChild(d);}
+ var x=document.createElement("button");x.className="lbx-b";x.type="button";x.setAttribute("aria-label","닫기");x.textContent="×";c.appendChild(x);
+ o.appendChild(c);
+ if(list.length>1){var l=document.createElement("button");l.className="lbx-n l";l.type="button";l.setAttribute("aria-label","이전");l.textContent="‹";var r=document.createElement("button");r.className="lbx-n r";r.type="button";r.setAttribute("aria-label","다음");r.textContent="›";l.onclick=function(e){e.stopPropagation();idx=(idx-1+list.length)%list.length;show();};r.onclick=function(e){e.stopPropagation();idx=(idx+1)%list.length;show();};o.appendChild(l);o.appendChild(r);}
+ x.onclick=function(e){e.stopPropagation();close();};
+ o.onclick=function(e){if(e.target===o)close();};
+ document.body.appendChild(o);cur=o;x.focus();document.documentElement.style.overflow="hidden";}
+function close(keep){if(cur){cur.remove();cur=null;}if(!keep){document.documentElement.style.overflow="";if(opener&&opener.focus)opener.focus();}}
+var opener=null;
+document.addEventListener("click",function(e){var t=e.target;var el=t.closest&&t.closest(".st .stf img,.st .stf .sv");if(!el||el.closest(".lbx"))return;list=items(el);idx=list.indexOf(el);opener=el;show();});
+document.addEventListener("keydown",function(e){if(!cur){if((e.key==="Enter"||e.key===" ")&&document.activeElement&&document.activeElement.matches&&document.activeElement.matches(".st .stf img,.st .stf .sv")){e.preventDefault();document.activeElement.click();}return;}
+ if(e.key==="Escape")close();else if(e.key==="ArrowLeft"&&list.length>1){idx=(idx-1+list.length)%list.length;show();}else if(e.key==="ArrowRight"&&list.length>1){idx=(idx+1)%list.length;show();}});
+setTimeout(function(){document.querySelectorAll(".st .stf img,.st .stf .sv").forEach(function(n){n.setAttribute("tabindex","0");n.setAttribute("role","button");});},1200);
+})();
+</script>
+</body>
+</html>

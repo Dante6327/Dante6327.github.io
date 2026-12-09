@@ -1,0 +1,16 @@
+<!-- 디자인팀이 넘기는 HTML의 토큰 입력부 (이미지 주소·상품 그룹 번호는 예시값으로 바꿈) -->
+
+	<!-- ▼ a : 탭 카테고리 + 상품(기본형) · setId 예시 -->
+	<div id="sec-a" class="type-title"><img src="https://cdn.example.com/banner.jpg" alt="BASIC ITEM"></div>
+	{template-a : 101}
+
+	<!-- ▼ b : 단일그룹 타임특가 UI · setId 예시 -->
+	<div class="type-title"><img src="https://cdn.example.com/banner.jpg" alt="TIME DEAL"></div>
+	{template-b : 102}
+
+	<!-- ▼ d : 3분할 배너 스와이퍼 · setId 예시 (그룹: 백팩/핸드백/캐리어/모자/ACC) -->
+	<div class="type-title"><img src="https://cdn.example.com/banner.jpg" alt="MULTI BANNER"></div>
+	{template-d : 104}
+	{banner : https://cdn.example.com/banner.jpg | /exhibition/00000}
+	{banner : https://cdn.example.com/banner.jpg | /exhibition/00000}
+	... (이하 생략)

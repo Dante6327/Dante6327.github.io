@@ -1,0 +1,24 @@
+// [개편 전] 결제 혜택 노출 방식 — 2026-02 시점 코드 발췌 (클래스·메서드·경로 이름만 일반 이름으로 바꿈)
+
+// ① 행사 기간: 카드사·결제수단 행사마다 메서드를 하나씩 만들고 날짜를 코드에 직접 적음
+public static bool Is카드사A_행사기간()
+{
+    DateTime startDT = new DateTime(2025, 10, 1, 0, 0, 0);
+    DateTime endDT   = new DateTime(2025, 10, 16, 23, 59, 59);
+    return DateTime.Now >= startDT && DateTime.Now <= endDT;
+}
+
+// ② 주문서 화면: 행사별 안내 문구·연결 기획전 번호를 화면 코드에 직접 적음
+@if (행사기간.Is토스페이_행사기간())
+{
+    <a href="/exhibition/00000"><b>[혜택]</b>토스페이로 3만원 이상 결제 시 1% 즉시 할인(최대 3천원)</a>
+}
+@if (행사기간.Is퀵계좌이체_행사기간())
+{
+    <a href="/exhibition/00000"><b>[혜택]</b>퀵계좌이체 1만원 이상 결제시 0.5% 무제한 즉시할인 및 30% 소득공제</a>
+}
+...
+<span class="text_label">신용/체크카드</span>
+@if (행사기간.Is카드사A_행사기간()) { <span class="keyword-text">혜택</span> }
+
+// → 행사가 바뀔 때마다 날짜·문구·기획전 번호를 고쳐 배포 (같은 코드가 PC·MO 회원·비회원 주문서 4곳 + 상품상세에 반복)
