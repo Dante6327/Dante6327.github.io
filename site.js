@@ -49,7 +49,7 @@
   }
 
   function currentTheme() {
-    return document.documentElement.getAttribute('data-theme') || 'dark';
+    return document.documentElement.getAttribute('data-theme') || 'light';
   }
 
   function toggleTheme() {
@@ -191,7 +191,12 @@
     if (!STATIC && !IS_STANDALONE && Number.isInteger(job) && job > 0) state.jobId = job;
 
     try {
-      const res = await fetch(STATIC ? STATIC.data : state.jobId ? `/api/site?job=${state.jobId}` : '/api/site');
+      const apiUrl = STATIC
+        ? STATIC.data
+        : state.jobId
+          ? `/api/site?job=${state.jobId}`
+          : (window.CS_FULL ? '/api/site?full=1' : '/api/site');
+      const res = await fetch(apiUrl);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       state.data = await res.json();
       document.title = IS_STANDALONE
@@ -204,13 +209,32 @@
     }
   }
 
+  function formatContactSide(d) {
+    const githubClean = (d.githubUrl || 'https://github.com/Dante6327').replace(/^https?:\/\//, '');
+    const iconMail = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
+    const iconPhone = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>';
+    const iconPin = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>';
+    const iconCode = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.5 1.5-4.5-2.5-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>';
+    const rows = [];
+    if (d.email) rows.push(`<li>${iconMail}<a href="mailto:${esc(d.email)}">${esc(d.email)}</a></li>`);
+    if (d.phone) rows.push(`<li>${iconPhone}<span>${esc(d.phone)}</span></li>`);
+    if (d.location) rows.push(`<li>${iconPin}<span>${esc(d.location)}</span></li>`);
+    if (d.githubUrl) rows.push(`<li>${iconCode}<a href="${esc(safeHref(d.githubUrl))}" target="_blank" rel="noopener">${esc(githubClean)}</a></li>`);
+
+    const photo = d.photoUrl
+      ? `<img class="ed-photo" src="${esc(assetUrl(d.photoUrl))}" alt="${esc(d.name)} 증명사진">`
+      : '';
+    return (photo || rows.length)
+      ? `<div class="ed-hero-side">${photo}${rows.length ? `<ul class="ed-contact">${rows.join('')}</ul>` : ''}</div>`
+      : '';
+  }
+
   function render() {
     const d = state.data;
     if (!d) return;
 
     const tabs = ['이력서', '경력기술서', '포트폴리오'];
     const pdfType = tabToPdfType(state.tab);
-    const githubClean = (d.githubUrl || 'https://github.com/Dante6327').replace(/^https?:\/\//, '');
     const themeIcon = currentTheme() === 'dark' ? '☀' : '☾';
     const pdfIconSvg = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"></path></svg>';
 
@@ -223,19 +247,14 @@
       bodyHtml = renderPortfolio(d);
     }
 
-    // 포트폴리오는 목차를 옆에 두려고 조금 넓게 쓴다
     root.classList.toggle('site-wrap-wide', state.tab === '포트폴리오');
+    root.classList.toggle('site-wrap-standalone', IS_STANDALONE);
+
     const backofficeBtn = (STATIC || IS_STANDALONE)
       ? ''
       : `<a href="${state.jobId ? `/#/jobs/${state.jobId}` : '/'}" class="btn-ghost" style="font-size:13px;padding:7px 10px;">${state.jobId ? '← 지원공고' : '← 백오피스'}</a>`;
     const tabBarHtml = IS_STANDALONE
-      ? (pdfHref(pdfType) ? `
-        <div class="site-tabbar site-tabbar-solo">
-          <span class="site-doc-badge">${esc(state.tab)}</span>
-          <a href="${pdfHref(pdfType)}"${pdfDownloadAttr(pdfType)} class="btn-primary-pill" style="text-decoration:none;padding:9px 16px;font-size:14px;">
-            ${pdfIconSvg} ${state.tab} PDF 내려받기
-          </a>
-        </div>` : '')
+      ? ''
       : `
         <div class="site-tabbar">
           <div class="segmented" role="tablist" aria-label="문서">
@@ -248,35 +267,46 @@
           </a>` : ''}
         </div>`;
 
+    const docHeaderTitle = state.tab === '이력서'
+      ? d.name
+      : `${state.tab}`;
+    const docSubLine = state.tab === '이력서'
+      ? d.headline
+      : `${d.name} · ${d.roleTitle}`;
+    const eyebrowText = state.tab === '이력서'
+      ? d.roleTitle
+      : state.tab === '경력기술서'
+        ? `CAREER DETAILS · ${(d.careerProjects || []).length} PROJECTS`
+        : `PORTFOLIO · ${(d.portfolioCases || []).length} CASES`;
+
     root.innerHTML = `
-      <header class="site-hero">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
-          <div>
-            <div class="site-role">${esc(d.roleTitle)}</div>
-            <h1 class="site-name">${esc(d.name)}</h1>
+      <div class="${state.tab === '포트폴리오' ? 'ed-portfolio-shell' : 'ed-sheet'}">
+        <header class="site-hero ed-hero">
+          <div class="ed-hero-top">
+            <div class="ed-hero-main">
+              <div class="site-role ed-eyebrow">${esc(eyebrowText)}</div>
+              <h1 class="site-name ed-title">${esc(docHeaderTitle)}</h1>
+              ${state.jobId ? '<p class="site-job-note">지원 건 미리보기 · 이 공고에 고른 프로젝트만 보여요</p>' : ''}
+              <p class="site-headline ed-subtitle">${esc(docSubLine)}</p>
+            </div>
+            <div class="ed-hero-right">
+              ${formatContactSide(d)}
+              <div class="ed-hero-tools">
+                ${backofficeBtn}
+                <button type="button" id="site-theme-btn" class="theme-btn ed-theme-btn" aria-label="테마 전환" title="라이트/다크 전환">${themeIcon}</button>
+              </div>
+            </div>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;">
-            ${backofficeBtn}
-            <button type="button" id="site-theme-btn" class="theme-btn" aria-label="테마 전환" title="라이트/다크 전환">${themeIcon}</button>
-          </div>
-        </div>
-        ${state.jobId ? '<p class="site-job-note">지원 건 미리보기 · 이 공고에 고른 프로젝트만 보여요</p>' : ''}
-        <p class="site-headline">${esc(d.headline)}</p>
-        <p class="site-meta">
-          ${STATIC
-            ? (d.githubUrl ? `<a href="${esc(safeHref(d.githubUrl))}" target="_blank" rel="noopener">${esc(githubClean)}</a>` : '')
-            : `${d.githubUrl ? `<a href="${esc(safeHref(d.githubUrl))}" target="_blank" rel="noopener">${esc(githubClean)}</a> · ` : ''}전화·이메일은 PDF에만 싣습니다`}
-        </p>
+          ${tabBarHtml}
+        </header>
 
-        ${tabBarHtml}
-      </header>
-
-      <main class="site-body">
-        ${bodyHtml}
-      </main>
+        <main class="site-body ed-body">
+          ${bodyHtml}
+        </main>
+      </div>
 
       <footer class="site-footer">
-        CareerStudio에서 발행 · v${d.publishedRevision} · ${esc(d.publishedDateIso)}${footerPdfLinks()}
+        CareerStudio · v${d.publishedRevision} · ${esc(d.publishedDateIso)}${footerPdfLinks()}
       </footer>
     `;
 
@@ -427,85 +457,174 @@
     return `<ul class="resume-bullets">${lines.map((l) => `<li>${esc(l.replace(/^([•·]\s*|[-*]\s+)/, ''))}</li>`).join('')}</ul>`;
   }
 
+  function sectionHeadHtml(num, eng, kor, rightText) {
+    return `
+      <div class="ed-sec-head">
+        <div>
+          <div class="ed-sec-num">${esc(num)} &nbsp; ${esc(eng)}</div>
+          <h2 class="ed-sec-title">${esc(kor)}</h2>
+        </div>
+        ${rightText ? `<span class="ed-sec-right">${esc(rightText)}</span>` : ''}
+      </div>`;
+  }
+
+  function groupFlatSkills(items) {
+    const buckets = [
+      { group: 'Backend', keys: ['C#', 'ASP.NET MVC', 'ASP.NET Core', '.NET', 'Node.js'] },
+      { group: 'Database · Cache', keys: ['MS-SQL', 'Stored Procedure', 'Redis', 'SQL', 'MySQL', 'PostgreSQL'] },
+      { group: 'Batch · Infra', keys: ['Hangfire', 'AWS S3', 'Docker', 'Nginx'] },
+      { group: 'Frontend', keys: ['JavaScript', 'Vue.js', 'Razor', 'HTML/CSS', 'TypeScript'] },
+      { group: 'Test · AI', keys: ['Playwright', 'Azure OpenAI', 'Claude Code'] }
+    ];
+    const used = new Set();
+    const out = buckets.map((b) => {
+      const matched = items.filter((s) => b.keys.some((k) => k.toLowerCase() === String(s).toLowerCase()));
+      matched.forEach((s) => used.add(s));
+      return { group: b.group, items: matched };
+    }).filter((b) => b.items.length > 0);
+    const rest = items.filter((s) => !used.has(s));
+    if (rest.length) out.push({ group: 'Other', items: rest });
+    return out;
+  }
+
+  function calcMonths(period) {
+    const m = String(period || '').match(/(\d{4})\.(\d{1,2})\s*~\s*(?:(\d{4})\.(\d{1,2})|재직중|진행중)/);
+    if (!m) return 0;
+    const sy = Number(m[1]), sm = Number(m[2]);
+    let ey, em;
+    if (m[3] && m[4]) { ey = Number(m[3]); em = Number(m[4]); }
+    else { const now = new Date(); ey = now.getFullYear(); em = now.getMonth() + 1; }
+    return Math.max(0, (ey - sy) * 12 + (em - sm) + 1);
+  }
+
+  function formatTenure(months) {
+    if (!months) return '';
+    const y = Math.floor(months / 12), r = months % 12;
+    return [y ? `${y}년` : '', r ? `${r}개월` : ''].filter(Boolean).join(' ');
+  }
+
   function renderResume(d) {
     const highlightsHtml = (d.highlights || []).map((h) => {
       const idx = h.indexOf(':');
       if (idx > 0 && idx < 28) {
-        return `<div class="rh-item"><b class="rh-key">${esc(h.slice(0, idx).trim())}</b><span class="rh-val">${esc(h.slice(idx + 1).trim())}</span></div>`;
+        return `<div class="rh-card"><div class="rh-card-k">${esc(h.slice(0, idx).trim())}</div><div class="rh-card-v">${esc(h.slice(idx + 1).trim())}</div></div>`;
       }
-      return `<div class="rh-item"><span class="rh-val">${esc(h)}</span></div>`;
+      return `<div class="rh-card"><div class="rh-card-v">${esc(h)}</div></div>`;
     }).join('');
-    // 기술: 그룹 이름이 있으면 "그룹: a · b · c" 한 줄, 이름이 비면(예전 형식 포함) 지금처럼 칩만
-    const skillGroups = Array.isArray(d.skillGroups) ? d.skillGroups : [{ group: '', items: d.skills || [] }];
-    const skillsHtml = skillGroups.filter((g) => (g.items || []).length > 0).map((g) => g.group
-      ? `<div class="site-skill-line"><b>${esc(g.group)}</b>: ${esc(g.items.join(' · '))}</div>`
-      : `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;">${g.items.map((s) => `<span class="pill pill-gray" style="font-weight:600;padding:5px 12px;">${esc(s)}</span>`).join('')}</div>`).join('');
-    const eduHtml = (d.education || []).map((e) => `<li>${esc(e)}</li>`).join('');
-    // 자격증: "SQLD · 한국데이터산업진흥원 · 2024.12" (빈 칸은 뺀다)
-    const certLabel = (c) => [c.name, c.issuer, c.date].map((s) => String(s || '').trim()).filter(Boolean).join(' · ');
-    const certHtml = (d.certifications || []).map(certLabel).filter(Boolean).map((t) => `<li>${esc(t)}</li>`).join('');
-    const listStyle = 'margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:column;gap:4px;';
-    const eduCertHtml = (eduHtml || certHtml) ? `<section class="site-card">
-        ${eduHtml ? `<h2>${certHtml ? '학력 · 교육' : '학력 · 교육 · 자격'}</h2><ul class="text-body" style="${listStyle}">${eduHtml}</ul>` : ''}
-        ${certHtml ? `<h2${eduHtml ? ' style="margin-top:22px;"' : ''}>자격증</h2><ul class="text-body" style="${listStyle}">${certHtml}</ul>` : ''}
-      </section>` : '';
 
-    const sectionHtml = (sec) => `
-      <section class="site-card">
-        <h2 style="margin-bottom:4px;">${esc(sec.companyName)}</h2>
-        <p class="text-muted" style="margin:0 0 14px;font-size:14px;">${esc(sec.subtitle)}</p>
-        ${(sec.items || []).map((w) => `
-          <div class="resume-row">
-            <span class="resume-period">${esc(w.period)}</span>
-            <span class="resume-desc">
-              <b>${esc(w.title)}</b>
-              ${w.linkUrl ? `<a class="resume-link" href="${esc(safeHref(w.linkUrl))}" target="_blank" rel="noopener">${esc(w.linkUrl.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a>` : ''}
-              <div class="text-body resume-summary" style="font-size:14px;">${summaryHtml(w.summary)}</div>
-            </span>
-          </div>`).join('')}
-      </section>`;
+    const rawGroups = Array.isArray(d.skillGroups) ? d.skillGroups : [{ group: '', items: d.skills || [] }];
+    const normalizedGroups = (rawGroups.length === 1 && !rawGroups[0].group)
+      ? groupFlatSkills(rawGroups[0].items || [])
+      : rawGroups.filter((g) => (g.items || []).length > 0);
+    const skillsHtml = normalizedGroups.map((g) => `
+      <div class="ed-skill-row">
+        <span class="ed-skill-k">${esc(g.group || 'Tech')}</span>
+        <div class="ed-skill-chips">${g.items.map((s) => `<span class="ed-chip">${esc(s)}</span>`).join('')}</div>
+      </div>`).join('');
 
-    // AI 활용: 회사 섹션 아래·사이드 프로젝트 위. 제목 아래 한 줄 + 항목(넓혀 온 순서). PDF(RenderPrintHtml)와 같은 순서다.
+    const companyMeta = new Map((d.companies || []).map((c) => [c.name, c]));
+    const totalMonths = (d.companies || []).reduce((acc, c) => acc + calcMonths(c.period), 0);
+    const totalTenure = formatTenure(totalMonths);
+
+    const companyStripHtml = (d.companies || []).length ? `
+      <div class="ed-co-strip">
+        ${totalTenure ? `<span class="ed-tenure">총 경력 <b>${esc(totalTenure)}</b></span>` : ''}
+        ${(d.companies || []).map((c) => {
+          const m = calcMonths(c.period);
+          return `<span class="ed-co-pill"><b>${esc(c.name)}</b> ${esc(c.period)}${m ? ` (${esc(formatTenure(m))})` : ''}</span>`;
+        }).join('')}
+      </div>` : '';
+
+    const sectionHtml = (sec) => {
+      const co = companyMeta.get(sec.companyName);
+      return `
+        <div class="ed-exp-block">
+          <div class="ed-exp-left">
+            <h3 class="ed-exp-co">${esc(sec.companyName)}</h3>
+            ${co?.period ? `<div class="ed-exp-period">${esc(co.period)}</div>` : ''}
+            ${co?.role ? `<div class="ed-exp-role">${esc(co.role)}</div>` : ''}
+            <p class="ed-exp-desc">${esc(co?.description || sec.subtitle || '')}</p>
+          </div>
+          <div class="ed-exp-right">
+            ${(sec.items || []).map((w) => `
+              <article class="ed-proj-item">
+                <div class="ed-proj-head">
+                  <b class="ed-proj-title">${esc(w.title)}${w.linkUrl ? ` <a class="resume-link" href="${esc(safeHref(w.linkUrl))}" target="_blank" rel="noopener">${esc(w.linkUrl.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a>` : ''}</b>
+                  <span class="ed-proj-period">${esc(w.period)}</span>
+                </div>
+                <div class="ed-proj-summary">${summaryHtml(w.summary)}</div>
+              </article>`).join('')}
+          </div>
+        </div>`;
+    };
+
     const ai = d.aiSection;
     const aiHtml = ai && (ai.items || []).length > 0 ? `
-      <section class="site-card site-card-ai">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
-          <h2 style="margin:0;">${esc(ai.title || 'AI 활용')}</h2>
-          <span class="pill pill-blue" style="font-size:11px;">실무 워크플로우</span>
+      <section class="ed-section">
+        ${sectionHeadHtml('05', 'AI WORKFLOW', ai.title || 'AI 활용', `${ai.items.length}건`)}
+        <div class="ed-exp-block">
+          <div class="ed-exp-left">
+            <h3 class="ed-exp-co">${esc(ai.title || 'AI 활용')}</h3>
+            ${ai.summary ? `<p class="ed-exp-desc">${esc(ai.summary)}</p>` : ''}
+          </div>
+          <div class="ed-exp-right">
+            ${ai.items.map((w) => `
+              <article class="ed-proj-item">
+                <div class="ed-proj-head">
+                  <b class="ed-proj-title">${esc(w.title)}${w.company ? ` <span class="resume-co">${esc(w.company)}</span>` : ''}</b>
+                  <span class="ed-proj-period">${esc(w.period)}</span>
+                </div>
+                <div class="ed-proj-summary">${summaryHtml(w.summary)}</div>
+              </article>`).join('')}
+          </div>
         </div>
-        ${ai.summary ? `<p class="text-muted" style="margin:4px 0 14px;font-size:14px;">${esc(ai.summary)}</p>` : ''}
-        ${ai.items.map((w) => `
-          <div class="resume-row">
-            <span class="resume-period">${esc(w.period)}</span>
-            <span class="resume-desc">
-              <b>${esc(w.title)}</b>
-              ${w.company ? `<span class="resume-co">${esc(w.company)}</span>` : ''}
-              <div class="text-body resume-summary" style="font-size:14px;">${summaryHtml(w.summary)}</div>
-            </span>
-          </div>`).join('')}
       </section>` : '';
 
     const sections = d.resumeSections || [];
-    const sectionsHtml = sections.filter((s) => !s.isSide).map(sectionHtml).join('')
-      + aiHtml
-      + sections.filter((s) => s.isSide).map(sectionHtml).join('');
+    const mainSectionsHtml = sections.filter((s) => !s.isSide).map(sectionHtml).join('');
+    const sideSectionsHtml = sections.filter((s) => s.isSide).map(sectionHtml).join('');
 
-    const emptyProjectsHtml = !sectionsHtml
-      ? '<section class="site-card text-muted" style="text-align:center;">아직 이력서에 포함된 프로젝트가 없습니다. 백오피스에서 첫 프로젝트를 등록해 보세요.</section>'
-      : '';
+    const eduHtml = (d.education || []).map((e) => `<li>${esc(e)}</li>`).join('');
+    const certLabel = (c) => [c.name, c.issuer, c.date].map((s) => String(s || '').trim()).filter(Boolean).join(' · ');
+    const certHtml = (d.certifications || []).map(certLabel).filter(Boolean).map((t) => `<li>${esc(t)}</li>`).join('');
+    const eduNum = ai && (ai.items || []).length > 0 ? '06' : '05';
+    const eduCertHtml = (eduHtml || certHtml) ? `
+      <section class="ed-section">
+        ${sectionHeadHtml(eduNum, 'EDUCATION & CERTIFICATIONS', (eduHtml && certHtml) ? '학력 · 자격' : (eduHtml ? '학력 · 교육' : '자격증'))}
+        <div class="ed-two-col">
+          ${eduHtml ? `<div><h3 class="ed-sub-h">학력 · 교육</h3><ul class="ed-plain-list">${eduHtml}</ul></div>` : ''}
+          ${certHtml ? `<div><h3 class="ed-sub-h">자격증</h3><ul class="ed-plain-list">${certHtml}</ul></div>` : ''}
+        </div>
+      </section>` : '';
 
     return `
-      <section class="site-card">
-        <p class="text-body" style="margin:0;max-width:820px;">${esc(d.intro)}</p>
-        ${highlightsHtml ? `<h2 style="margin-top:26px;">주요 성과</h2><div class="resume-highlights">${highlightsHtml}</div>` : ''}
-        ${skillsHtml}
+      <section class="ed-section">
+        ${sectionHeadHtml('01', 'ABOUT', '소개')}
+        <p class="ed-intro-p">${esc(d.intro)}</p>
       </section>
-      ${sectionsHtml || emptyProjectsHtml}
+      ${highlightsHtml ? `
+        <section class="ed-section">
+          ${sectionHeadHtml('02', 'HIGHLIGHTS', '주요 성과')}
+          <div class="rh-grid-2x2">${highlightsHtml}</div>
+        </section>` : ''}
+      ${skillsHtml ? `
+        <section class="ed-section">
+          ${sectionHeadHtml('03', 'SKILLS', '기술스택')}
+          <div class="ed-skills">${skillsHtml}</div>
+        </section>` : ''}
+      ${(mainSectionsHtml || sideSectionsHtml) ? `
+        <section class="ed-section">
+          ${sectionHeadHtml('04', 'WORK EXPERIENCE', '경력 및 주요 프로젝트', totalTenure ? `총 ${totalTenure}` : '')}
+          ${companyStripHtml}
+          ${mainSectionsHtml}
+          ${sideSectionsHtml}
+        </section>` : '<section class="ed-section text-muted" style="text-align:center;">아직 이력서에 포함된 프로젝트가 없습니다.</section>'}
+      ${aiHtml}
       ${eduCertHtml}
     `;
   }
 
-  // 경력기술서 한 칸: 2x2 그리드(문제 · 판단 / 행동 · 결과) + 기술 (PDF와 같은 순서)
+  // 경력기술서 한 칸: 수평 구분 4줄(담당 범위 · 문제 · 의사결정 · 성과·결과) + 기술 칩
   function careerRowsHtml(p) {
     const outs = p.outcomes || [];
     const outHtml = outs.length === 1
@@ -514,52 +633,55 @@
         ? `<ul class="career-outcomes">${outs.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>`
         : '';
     return `
-      <div class="career-grid-2x2">
-        ${p.problem ? `<div class="career-cell"><span class="career-cell-k">문제</span><div class="career-cell-v">${esc(p.problem)}</div></div>` : ''}
-        ${p.judgment ? `<div class="career-cell"><span class="career-cell-k">판단</span><div class="career-cell-v">${esc(p.judgment)}</div></div>` : ''}
-        <div class="career-cell"><span class="career-cell-k">행동</span><div class="career-cell-v">${esc(p.role)}</div></div>
-        ${outHtml ? `<div class="career-cell career-cell-result"><span class="career-cell-k">결과</span><div class="career-cell-v">${outHtml}</div></div>` : ''}
-      </div>
-      ${p.tech ? `<div class="career-tech"><b>기술</b> · ${esc(p.tech)}</div>` : ''}`;
+      <div class="ed-kv-table">
+        <div class="ed-kv-row"><div class="ed-kv-k">담당 범위</div><div class="ed-kv-v">${esc(p.role)}</div></div>
+        ${p.problem ? `<div class="ed-kv-row"><div class="ed-kv-k">문제</div><div class="ed-kv-v">${esc(p.problem)}</div></div>` : ''}
+        ${p.judgment ? `<div class="ed-kv-row"><div class="ed-kv-k">의사결정</div><div class="ed-kv-v">${esc(p.judgment)}</div></div>` : ''}
+        ${outHtml ? `<div class="ed-kv-row ed-kv-result"><div class="ed-kv-k">성과 · 결과</div><div class="ed-kv-v">${outHtml}</div></div>` : ''}
+      </div>`;
   }
 
   function renderCareer(d) {
     const companiesHtml = (d.companies || []).map((c) => `
-      <div class="soft-box company-card">
-        <b>${esc(c.name)}</b><br>
-        <span class="text-body" style="font-size:14px;">${esc(c.period)} · ${esc(c.role)}<br>${esc(c.description)}</span>
+      <div class="ed-co-card">
+        <div class="ed-co-card-name">${esc(c.name)}</div>
+        <div class="ed-co-card-period">${esc(c.period)}</div>
+        <div class="ed-co-card-desc">${esc(c.role)}<br>${esc(c.description)}</div>
       </div>`).join('');
 
     const projList = d.careerProjects || [];
-    const itemHtml = (p) => `
-            <div class="career-item">
-              <div class="career-head">
-                <span class="career-num">${p.index}</span>
-                <span class="career-title">${esc(p.title)}</span>
-                <span class="career-period">${esc(p.period)}</span>
-              </div>
-              <div class="career-body">
-                ${careerRowsHtml(p)}
-              </div>
-            </div>`;
+    const itemHtml = (p) => {
+      const chips = String(p.tech || '').split(',').map((t) => t.trim()).filter(Boolean);
+      return `
+        <article class="ed-career-case">
+          <div class="ed-career-head">
+            <span class="ed-career-idx">${String(p.index).padStart(2, '0')}</span>
+            <h3 class="ed-career-title">${esc(p.title)}</h3>
+            <span class="ed-proj-period">${esc(p.period)}</span>
+          </div>
+          ${chips.length ? `<div class="ed-skill-chips" style="margin:6px 0 12px 34px;">${chips.map((t) => `<span class="ed-chip">${esc(t)}</span>`).join('')}</div>` : ''}
+          ${careerRowsHtml(p)}
+        </article>`;
+    };
+
     const projHtml = projList.length > 0
       ? projList.map(itemHtml).join('')
       : '<p class="text-muted" style="margin:8px 0 0;">아직 경력기술서에 포함된 프로젝트가 없습니다.</p>';
-    // AI 활용 묶음: 회사 프로젝트 다음 (PDF와 같은 순서, 번호는 이어서)
+
     const aiList = d.aiCareerProjects || [];
     const aiCareerHtml = aiList.length > 0 ? `
-      <section class="site-card">
-        <h2 style="margin-bottom:4px;">AI 활용 ${aiList.length}</h2>
+      <section class="ed-section">
+        ${sectionHeadHtml('03', 'AI WORKFLOW', 'AI 활용', `${aiList.length}건`)}
         <div>${aiList.map(itemHtml).join('')}</div>
       </section>` : '';
 
     return `
-      <section class="site-card">
-        <p class="text-body" style="margin:0;max-width:820px;">${esc(d.careerPositioning)}</p>
-        <div class="company-cards">${companiesHtml}</div>
+      <section class="ed-section">
+        <p class="ed-intro-p" style="margin-bottom:18px;">${esc(d.careerPositioning)}</p>
+        <div class="ed-co-grid">${companiesHtml}</div>
       </section>
-      <section class="site-card">
-        <h2 style="margin-bottom:4px;">프로젝트 경력 ${projList.length}</h2>
+      <section class="ed-section">
+        ${sectionHeadHtml('02', 'PROJECTS', '주요 프로젝트 경력', `총 ${projList.length}건`)}
         <div>${projHtml}</div>
       </section>
       ${aiCareerHtml}
@@ -741,14 +863,14 @@
     });
 
     return `
-      <article class="site-card pf-case" id="${anchorId}" aria-labelledby="${anchorId}-title">
-        <div style="font-size:42px;font-weight:800;line-height:1;color:var(--index-ghost);">${esc(cur.index)}</div>
-        <h2 id="${anchorId}-title" style="margin:8px 0 0;font-size:26px;line-height:34px;letter-spacing:-0.5px;">${esc(cur.title)}</h2>
+      <article class="site-card pf-case ed-pf-case" id="${anchorId}" aria-labelledby="${anchorId}-title">
+        <div class="ed-pf-num">${esc(cur.index)}</div>
+        <h2 id="${anchorId}-title" class="ed-pf-title">${esc(cur.title)}</h2>
         <div class="pf-pills" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
-          <span class="pill pill-gray">${esc(cur.period)}</span>
-          <span class="pill pill-gray">${esc(cur.role)}</span>
-          <span class="pill pill-blue">${esc(cur.jdTag)}</span>
-          <span class="pill pill-ok">${esc(cur.statusTag)}</span>
+          <span class="ed-chip">${esc(cur.period)}</span>
+          <span class="ed-chip">${esc(cur.role)}</span>
+          <span class="ed-chip ed-chip-blue">${esc(cur.jdTag)}</span>
+          <span class="ed-chip ed-chip-ok">${esc(cur.statusTag)}</span>
         </div>
         <p class="text-body" style="margin:14px 0 0;max-width:860px;">${esc(cur.summary)}</p>
 
