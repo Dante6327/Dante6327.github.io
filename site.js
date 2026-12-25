@@ -209,7 +209,13 @@
     }
   }
 
-  function formatContactSide(d) {
+  function formatPhotoHtml(d) {
+    return d.photoUrl
+      ? `<img class="ed-photo" src="${esc(assetUrl(d.photoUrl))}" alt="${esc(d.name)} 증명사진">`
+      : '';
+  }
+
+  function formatContactList(d) {
     const githubClean = (d.githubUrl || 'https://github.com/Dante6327').replace(/^https?:\/\//, '');
     const iconMail = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
     const iconPhone = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>';
@@ -220,13 +226,7 @@
     if (d.phone) rows.push(`<li>${iconPhone}<span>${esc(d.phone)}</span></li>`);
     if (d.location) rows.push(`<li>${iconPin}<span>${esc(d.location)}</span></li>`);
     if (d.githubUrl) rows.push(`<li>${iconCode}<a href="${esc(safeHref(d.githubUrl))}" target="_blank" rel="noopener">${esc(githubClean)}</a></li>`);
-
-    const photo = d.photoUrl
-      ? `<img class="ed-photo" src="${esc(assetUrl(d.photoUrl))}" alt="${esc(d.name)} 증명사진">`
-      : '';
-    return (photo || rows.length)
-      ? `<div class="ed-hero-side">${photo}${rows.length ? `<ul class="ed-contact">${rows.join('')}</ul>` : ''}</div>`
-      : '';
+    return rows.length ? `<ul class="ed-contact">${rows.join('')}</ul>` : '';
   }
 
   function render() {
@@ -279,18 +279,24 @@
         ? `CAREER DETAILS · ${(d.careerProjects || []).length} PROJECTS`
         : `PORTFOLIO · ${(d.portfolioCases || []).length} CASES`;
 
+    const photoHtml = formatPhotoHtml(d);
+    const contactHtml = formatContactList(d);
+
     root.innerHTML = `
       <div class="${state.tab === '포트폴리오' ? 'ed-portfolio-shell' : 'ed-sheet'}">
         <header class="site-hero ed-hero">
-          <div class="ed-hero-top">
-            <div class="ed-hero-main">
-              <div class="site-role ed-eyebrow">${esc(eyebrowText)}</div>
-              <h1 class="site-name ed-title">${esc(docHeaderTitle)}</h1>
-              ${state.jobId ? '<p class="site-job-note">지원 건 미리보기 · 이 공고에 고른 프로젝트만 보여요</p>' : ''}
-              <p class="site-headline ed-subtitle">${esc(docSubLine)}</p>
+          <div class="ed-hero-top${photoHtml ? ' has-photo' : ''}">
+            <div class="ed-hero-identity">
+              ${photoHtml}
+              <div class="ed-hero-main">
+                <div class="site-role ed-eyebrow">${esc(eyebrowText)}</div>
+                <h1 class="site-name ed-title">${esc(docHeaderTitle)}</h1>
+                ${state.jobId ? '<p class="site-job-note">지원 건 미리보기 · 이 공고에 고른 프로젝트만 보여요</p>' : ''}
+                <p class="site-headline ed-subtitle">${esc(docSubLine)}</p>
+              </div>
             </div>
             <div class="ed-hero-right">
-              ${formatContactSide(d)}
+              ${contactHtml}
               <div class="ed-hero-tools">
                 ${backofficeBtn}
                 <button type="button" id="site-theme-btn" class="theme-btn ed-theme-btn" aria-label="테마 전환" title="라이트/다크 전환">${themeIcon}</button>
